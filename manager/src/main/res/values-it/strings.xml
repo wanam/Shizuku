@@ -149,5 +149,5 @@
     <string name="notification_adb_pairing_stopped_title">Accoppiamento interrotto</string>
     <string name="notification_adb_pairing_stopped_text">Nessun codice di accoppiamento inserito entro 10 minuti. Tocca Riprova per cercare di nuovo.</string>
     <string name="home_update_title">Aggiornamento disponibile</string>
-    <string name="home_update_summary">È uscito Shizuku-wanam %1$s. Tocca per scaricarlo.</string>
+    <string name="home_update_summary">È uscito Shizuku %1$s. Tocca per scaricarlo.</string>
 </resources>

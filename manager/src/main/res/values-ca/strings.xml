@@ -36,5 +36,5 @@
     <string name="notification_adb_pairing_stopped_title">S\'ha aturat la vinculació</string>
     <string name="notification_adb_pairing_stopped_text">No s\'ha introduït cap codi de vinculació en 10 minuts. Toca Torna-ho a provar per cercar de nou.</string>
     <string name="home_update_title">Hi ha una actualització</string>
-    <string name="home_update_summary">Ha sortit Shizuku-wanam %1$s. Toca per baixar-lo.</string>
+    <string name="home_update_summary">Ha sortit Shizuku %1$s. Toca per baixar-lo.</string>
 </resources>

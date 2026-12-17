@@ -142,5 +142,5 @@
     <string name="notification_adb_pairing_stopped_title">Association arrêtée</string>
     <string name="notification_adb_pairing_stopped_text">Aucun code d\'association n\'a été saisi en 10 minutes. Appuyez sur Réessayer pour relancer la recherche.</string>
     <string name="home_update_title">Mise à jour disponible</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s est sorti. Appuyez pour le télécharger.</string>
+    <string name="home_update_summary">Shizuku %1$s est sorti. Appuyez pour le télécharger.</string>
 </resources>

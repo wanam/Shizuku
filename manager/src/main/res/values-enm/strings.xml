@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Peiryng stynted</string>
     <string name="notification_adb_pairing_stopped_text">No peiryng code was entred withinne 10 minutes. Touche Retry to seke agayn.</string>
     <string name="home_update_title">Newe versioun is redy</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s is out. Touche to fecche it.</string>
+    <string name="home_update_summary">Shizuku %1$s is out. Touche to fecche it.</string>
 </resources>

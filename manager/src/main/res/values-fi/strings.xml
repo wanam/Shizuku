@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Laiteparin muodostus pysäytetty</string>
     <string name="notification_adb_pairing_stopped_text">Laiteparikoodia ei syötetty 10 minuutin kuluessa. Napauta Yritä uudelleen etsiäksesi uudelleen.</string>
     <string name="home_update_title">Päivitys saatavilla</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s on julkaistu. Lataa napauttamalla.</string>
+    <string name="home_update_summary">Shizuku %1$s on julkaistu. Lataa napauttamalla.</string>
 </resources>

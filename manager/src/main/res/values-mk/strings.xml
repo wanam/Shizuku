@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Спарувањето е запрено</string>
     <string name="notification_adb_pairing_stopped_text">Не беше внесен код за спарување во рок од 10 минути. Допрете Обиди се повторно за ново пребарување.</string>
     <string name="home_update_title">Достапно е ажурирање</string>
-    <string name="home_update_summary">Излезе Shizuku-wanam %1$s. Допрете за да го преземете.</string>
+    <string name="home_update_summary">Излезе Shizuku %1$s. Допрете за да го преземете.</string>
 </resources>

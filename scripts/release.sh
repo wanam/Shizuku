@@ -67,9 +67,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Releasing Shizuku-wanam $version"
+echo "Releasing Shizuku $version"
 sed -i "s/^wanam_release=$current\$/wanam_release=$next/" gradle.properties
-git commit -q -m "release: Shizuku-wanam $version" -- gradle.properties
+git commit -q -m "release: Shizuku $version" -- gradle.properties
 release_commit=$(git rev-parse HEAD)
 
 ./gradlew --no-daemon --no-configuration-cache -q :manager:clean :manager:assembleRelease
@@ -79,29 +79,29 @@ build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 cert=$("$build_tools/apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
 [[ $cert == "$CERT_SHA256" ]] || die "$apk is signed with ${cert:-no certificate}, not the release key"
 
-asset="Shizuku-wanam-$version.apk"
+asset="Shizuku-$version.apk"
 cp "$apk" "$dist/$asset"
 (cd "$dist" && sha256sum "$asset" > "$asset.sha256")
 {
     [[ -n $notes_file ]] && { cat "$notes_file"; echo; }
-    echo "Shizuku-wanam $version, signed with the certificate SHA-256 \`$CERT_SHA256\`."
+    echo "Shizuku $version, signed with the certificate SHA-256 \`$CERT_SHA256\`."
     echo
     echo "Installs over an earlier Shizuku-wanam. Official Shizuku is signed with another key: uninstall it first."
 } > "$dist/notes.md"
 
-git tag -a "$tag" -m "Shizuku-wanam $version"
+git tag -a "$tag" -m "Shizuku $version"
 # Both or neither: a failed push leaves nothing on GitHub, and the commit is taken back.
 git push -q --atomic origin master "refs/tags/$tag"
 pushed=1
 
 if [[ $use_gh == 1 ]]; then
-    gh release create "$tag" --repo "$REPO" --title "Shizuku-wanam $version" --notes-file "$dist/notes.md" \
+    gh release create "$tag" --repo "$REPO" --title "Shizuku $version" --notes-file "$dist/notes.md" \
         --verify-tag "$dist/$asset" "$dist/$asset.sha256"
 else
     api() { curl -fsS -H @<(printf 'Authorization: Bearer %s\n' "$GITHUB_TOKEN") \
         -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "$@"; }
     body=$(python3 -I -c 'import json,sys; print(json.dumps({"tag_name": sys.argv[1], "name": sys.argv[2], "body": open(sys.argv[3]).read()}))' \
-        "$tag" "Shizuku-wanam $version" "$dist/notes.md")
+        "$tag" "Shizuku $version" "$dist/notes.md")
     release_id=$(api -X POST "https://api.github.com/repos/$REPO/releases" --data-binary "$body" \
         | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["id"])')
     for f in "$asset" "$asset.sha256"; do

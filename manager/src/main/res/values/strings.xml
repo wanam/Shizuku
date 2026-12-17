@@ -77,7 +77,7 @@
     <string name="home_learn_more_title">Learn Shizuku</string>
     <string name="home_learn_more_description">Learn how to develop with Shizuku</string>
     <string name="home_update_title">Update available</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s is out. Tap to download it.</string>
+    <string name="home_update_summary">Shizuku %1$s is out. Tap to download it.</string>
 
     <!-- Home - Adb permissions limited -->
     <string name="home_adb_is_limited_title">You need to take an extra step</string>

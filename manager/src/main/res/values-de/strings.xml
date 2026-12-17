@@ -148,5 +148,5 @@
     <string name="notification_adb_pairing_stopped_title">Kopplung beendet</string>
     <string name="notification_adb_pairing_stopped_text">Innerhalb von 10 Minuten wurde kein Kopplungscode eingegeben. Tippe auf Wiederholen, um erneut zu suchen.</string>
     <string name="home_update_title">Update verfügbar</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s ist erschienen. Zum Herunterladen tippen.</string>
+    <string name="home_update_summary">Shizuku %1$s ist erschienen. Zum Herunterladen tippen.</string>
 </resources>

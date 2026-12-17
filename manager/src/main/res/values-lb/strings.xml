@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Koppelen gestoppt</string>
     <string name="notification_adb_pairing_stopped_text">Bannent 10 Minutten gouf kee Koppelcode aginn. Tipp op Nach eng Kéier fir nei ze sichen.</string>
     <string name="home_update_title">Update verfügbar</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s ass eraus. Tipp fir en erofzelueden.</string>
+    <string name="home_update_summary">Shizuku %1$s ass eraus. Tipp fir en erofzelueden.</string>
 </resources>

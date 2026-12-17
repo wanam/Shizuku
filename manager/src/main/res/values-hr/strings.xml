@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Uparivanje zaustavljeno</string>
     <string name="notification_adb_pairing_stopped_text">Kod za uparivanje nije unesen unutar 10 minuta. Dodirnite Pokušaj ponovno za novo traženje.</string>
     <string name="home_update_title">Dostupno je ažuriranje</string>
-    <string name="home_update_summary">Izašao je Shizuku-wanam %1$s. Dodirnite za preuzimanje.</string>
+    <string name="home_update_summary">Izašao je Shizuku %1$s. Dodirnite za preuzimanje.</string>
 </resources>

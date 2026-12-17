@@ -147,5 +147,5 @@
     <string name="notification_adb_pairing_stopped_title">Penyambungan dihentikan</string>
     <string name="notification_adb_pairing_stopped_text">Tidak ada kode penyambungan yang dimasukkan dalam 10 menit. Ketuk Coba lagi untuk mencari lagi.</string>
     <string name="home_update_title">Pembaruan tersedia</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s telah rilis. Ketuk untuk mengunduhnya.</string>
+    <string name="home_update_summary">Shizuku %1$s telah rilis. Ketuk untuk mengunduhnya.</string>
 </resources>

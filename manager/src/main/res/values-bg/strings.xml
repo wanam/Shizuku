@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">Сдвояването е спряно</string>
     <string name="notification_adb_pairing_stopped_text">Не беше въведен код за сдвояване в рамките на 10 минути. Докоснете „Опитай отново“, за да търсите отново.</string>
     <string name="home_update_title">Налична е актуализация</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s излезе. Докоснете, за да го изтеглите.</string>
+    <string name="home_update_summary">Shizuku %1$s излезе. Докоснете, за да го изтеглите.</string>
 </resources>

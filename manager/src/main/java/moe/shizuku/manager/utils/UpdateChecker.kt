@@ -74,7 +74,7 @@ object UpdateChecker {
             connection.instanceFollowRedirects = true
             connection.setRequestProperty("Accept", "application/vnd.github+json")
             // GitHub's API refuses requests without one.
-            connection.setRequestProperty("User-Agent", "Shizuku-wanam/${BuildConfig.VERSION_NAME}")
+            connection.setRequestProperty("User-Agent", "Shizuku/${BuildConfig.VERSION_NAME}")
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                 LOGGER.w("update check: HTTP ${connection.responseCode}")
                 return null

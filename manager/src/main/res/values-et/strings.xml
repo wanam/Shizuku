@@ -19,5 +19,5 @@
     <string name="notification_adb_pairing_stopped_title">Sidumine peatati</string>
     <string name="notification_adb_pairing_stopped_text">10 minuti jooksul ei sisestatud sidumiskoodi. Uuesti otsimiseks puuduta Proovi uuesti.</string>
     <string name="home_update_title">Värskendus on saadaval</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s on ilmunud. Allalaadimiseks puuduta.</string>
+    <string name="home_update_summary">Shizuku %1$s on ilmunud. Allalaadimiseks puuduta.</string>
 </resources>

@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">ಜೋಡಣೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ</string>
     <string name="notification_adb_pairing_stopped_text">10 ನಿಮಿಷಗಳಲ್ಲಿ ಯಾವುದೇ ಜೋಡಣೆ ಕೋಡ್ ನಮೂದಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಹುಡುಕಲು ಮರುಪ್ರಯತ್ನಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="home_update_title">ಅಪ್‌ಡೇಟ್ ಲಭ್ಯವಿದೆ</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s ಬಿಡುಗಡೆಯಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="home_update_summary">Shizuku %1$s ಬಿಡುಗಡೆಯಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
 </resources>

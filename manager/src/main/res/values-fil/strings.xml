@@ -148,5 +148,5 @@
     <string name="notification_adb_pairing_stopped_title">Itinigil ang pag-pair</string>
     <string name="notification_adb_pairing_stopped_text">Walang inilagay na pairing code sa loob ng 10 minuto. I-tap ang Subukang muli para maghanap ulit.</string>
     <string name="home_update_title">May update</string>
-    <string name="home_update_summary">Labas na ang Shizuku-wanam %1$s. I-tap para i-download ito.</string>
+    <string name="home_update_summary">Labas na ang Shizuku %1$s. I-tap para i-download ito.</string>
 </resources>

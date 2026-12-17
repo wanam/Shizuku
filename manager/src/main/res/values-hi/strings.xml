@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">पेयरिंग रुक गई</string>
     <string name="notification_adb_pairing_stopped_text">10 मिनट में कोई पेयरिंग कोड नहीं डाला गया। फिर से खोजने के लिए फिर से कोशिश करें पर टैप करें।</string>
     <string name="home_update_title">अपडेट उपलब्ध है</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s जारी हो गया है। डाउनलोड करने के लिए टैप करें।</string>
+    <string name="home_update_summary">Shizuku %1$s जारी हो गया है। डाउनलोड करने के लिए टैप करें।</string>
 </resources>

@@ -150,5 +150,5 @@
     <string name="notification_adb_pairing_stopped_title">Eşleme durduruldu</string>
     <string name="notification_adb_pairing_stopped_text">10 dakika içinde eşleme kodu girilmedi. Yeniden aramak için Tekrar dene\'ye dokunun.</string>
     <string name="home_update_title">Güncelleme var</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s çıktı. İndirmek için dokunun.</string>
+    <string name="home_update_summary">Shizuku %1$s çıktı. İndirmek için dokunun.</string>
 </resources>

@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">جوڑا بنانا روک دیا گیا</string>
     <string name="notification_adb_pairing_stopped_text">10 منٹ کے اندر کوئی جوڑا بنانے کا کوڈ درج نہیں کیا گیا۔ دوبارہ تلاش کرنے کے لیے دوبارہ کوشش کریں پر ٹیپ کریں۔</string>
     <string name="home_update_title">اپ ڈیٹ دستیاب ہے</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s جاری ہو گیا ہے۔ ڈاؤن لوڈ کرنے کے لیے تھپتھپائیں۔</string>
+    <string name="home_update_summary">Shizuku %1$s جاری ہو گیا ہے۔ ڈاؤن لوڈ کرنے کے لیے تھپتھپائیں۔</string>
 </resources>

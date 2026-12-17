@@ -25,5 +25,5 @@
     <string name="notification_adb_pairing_stopped_title">পেয়ারিং বন্ধ হয়েছে</string>
     <string name="notification_adb_pairing_stopped_text">১০ মিনিটের মধ্যে কোনো পেয়ারিং কোড দেওয়া হয়নি। আবার খুঁজতে আবার চেষ্টা করুন-এ ট্যাপ করুন।</string>
     <string name="home_update_title">আপডেট উপলব্ধ</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s প্রকাশিত হয়েছে। ডাউনলোড করতে ট্যাপ করুন।</string>
+    <string name="home_update_summary">Shizuku %1$s প্রকাশিত হয়েছে। ডাউনলোড করতে ট্যাপ করুন।</string>
 </resources>

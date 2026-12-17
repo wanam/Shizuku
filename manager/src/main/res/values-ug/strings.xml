@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">جۈپلەش توختىدى</string>
     <string name="notification_adb_pairing_stopped_text">10 مىنۇت ئىچىدە جۈپلەش كودى كىرگۈزۈلمىدى. قايتا ئىزدەش ئۈچۈن قايتا سىناشنى چېكىڭ.</string>
     <string name="home_update_title">يېڭىلاش بار</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s تارقىتىلدى. چۈشۈرۈش ئۈچۈن چېكىڭ.</string>
+    <string name="home_update_summary">Shizuku %1$s تارقىتىلدى. چۈشۈرۈش ئۈچۈن چېكىڭ.</string>
 </resources>

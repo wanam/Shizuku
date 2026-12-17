@@ -16,5 +16,5 @@
     <string name="notification_adb_pairing_stopped_title">ପେୟାରିଂ ବନ୍ଦ ହେଲା</string>
     <string name="notification_adb_pairing_stopped_text">10 ମିନିଟ ମଧ୍ୟରେ କୌଣସି ପେୟାରିଂ କୋଡ୍ ଦିଆଯାଇନଥିଲା। ପୁଣି ଖୋଜିବାକୁ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ଟାପ୍ କରନ୍ତୁ।</string>
     <string name="home_update_title">ଅପଡେଟ୍ ଉପଲବ୍ଧ</string>
-    <string name="home_update_summary">Shizuku-wanam %1$s ବାହାରିଛି। ଡାଉନଲୋଡ୍ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="home_update_summary">Shizuku %1$s ବାହାରିଛି। ଡାଉନଲୋଡ୍ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।</string>
 </resources>
