@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">Ingen parkopplingskod angavs inom 10 minuter. Tryck på Försök igen för att söka igen.</string>
     <string name="home_update_title">Uppdatering tillgänglig</string>
     <string name="home_update_summary">Shizuku %1$s har släppts. Tryck för att ladda ned den.</string>
+    <string name="terminal_export_done">Filer exporterade</string>
+    <string name="terminal_export_failed">Det gick inte att exportera filerna</string>
 </resources>

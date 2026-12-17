@@ -154,4 +154,6 @@
     <string name="notification_adb_pairing_stopped_text">لم يُدخل رمز إقران خلال 10 دقائق. انقر على إعادة المحاولة للبحث مجددًا.</string>
     <string name="home_update_title">يتوفر تحديث</string>
     <string name="home_update_summary">صدر Shizuku %1$s. انقر لتنزيله.</string>
+    <string name="terminal_export_done">تم تصدير الملفات</string>
+    <string name="terminal_export_failed">تعذّر تصدير الملفات</string>
 </resources>

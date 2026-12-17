@@ -37,4 +37,6 @@
     <string name="notification_adb_pairing_stopped_text">No s\'ha introduït cap codi de vinculació en 10 minuts. Toca Torna-ho a provar per cercar de nou.</string>
     <string name="home_update_title">Hi ha una actualització</string>
     <string name="home_update_summary">Ha sortit Shizuku %1$s. Toca per baixar-lo.</string>
+    <string name="terminal_export_done">Fitxers exportats</string>
+    <string name="terminal_export_failed">No s\'han pogut exportar els fitxers</string>
 </resources>

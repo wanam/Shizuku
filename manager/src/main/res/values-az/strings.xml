@@ -141,4 +141,6 @@
     <string name="notification_adb_pairing_stopped_text">10 dəqiqə ərzində cütləşmə kodu daxil edilmədi. Yenidən axtarmaq üçün Yenidən cəhd et-ə toxunun.</string>
     <string name="home_update_title">Yeniləmə var</string>
     <string name="home_update_summary">Shizuku %1$s çıxıb. Endirmək üçün toxunun.</string>
+    <string name="terminal_export_done">Fayllar ixrac edildi</string>
+    <string name="terminal_export_failed">Faylları ixrac etmək mümkün olmadı</string>
 </resources>

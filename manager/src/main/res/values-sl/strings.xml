@@ -67,4 +67,6 @@
     <string name="notification_adb_pairing_stopped_text">V 10 minutah ni bila vnesena nobena koda za seznanjanje. Dotaknite se Poskusi znova za vnovično iskanje.</string>
     <string name="home_update_title">Na voljo je posodobitev</string>
     <string name="home_update_summary">Izšel je Shizuku %1$s. Tapnite za prenos.</string>
+    <string name="terminal_export_done">Datoteke izvožene</string>
+    <string name="terminal_export_failed">Datotek ni bilo mogoče izvoziti</string>
 </resources>

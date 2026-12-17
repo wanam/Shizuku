@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">၁၀ မိနစ်အတွင်း တွဲချိတ်ကုဒ် မထည့်ခဲ့ပါ။ ထပ်ရှာရန် ထပ်စမ်းကြည့်ရန် ကို တို့ပါ။</string>
     <string name="home_update_title">အပ်ဒိတ် ရနိုင်ပါပြီ</string>
     <string name="home_update_summary">Shizuku %1$s ထွက်ရှိပါပြီ။ ဒေါင်းလုဒ်လုပ်ရန် တို့ပါ။</string>
+    <string name="terminal_export_done">ဖိုင်များ ထုတ်ယူပြီးပါပြီ</string>
+    <string name="terminal_export_failed">ဖိုင်များ ထုတ်ယူ၍ မရပါ</string>
 </resources>

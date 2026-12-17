@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">Der blev ikke indtastet nogen parringskode inden for 10 minutter. Tryk på Prøv igen for at søge igen.</string>
     <string name="home_update_title">Opdatering tilgængelig</string>
     <string name="home_update_summary">Shizuku %1$s er udkommet. Tryk for at downloade den.</string>
+    <string name="terminal_export_done">Filer eksporteret</string>
+    <string name="terminal_export_failed">Filerne kunne ikke eksporteres</string>
 </resources>

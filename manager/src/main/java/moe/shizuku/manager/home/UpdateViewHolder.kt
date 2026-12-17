@@ -24,7 +24,7 @@ class UpdateViewHolder(private val binding: HomeUpdateBinding, root: View) :
     }
 
     init {
-        root.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, data.url) }
+        root.setOnClickListener { v: View -> CustomTabsHelper.launchUrlOrCopy(v.context, data.url, false) }
     }
 
     override fun onBind() {

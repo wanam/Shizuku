@@ -150,4 +150,6 @@
     <string name="notification_adb_pairing_stopped_text">Não foi introduzido nenhum código de sincronização em 10 minutos. Toque em Tentar novamente para procurar outra vez.</string>
     <string name="home_update_title">Atualização disponível</string>
     <string name="home_update_summary">Saiu o Shizuku %1$s. Toque para o transferir.</string>
+    <string name="terminal_export_done">Ficheiros exportados</string>
+    <string name="terminal_export_failed">Não foi possível exportar os ficheiros</string>
 </resources>

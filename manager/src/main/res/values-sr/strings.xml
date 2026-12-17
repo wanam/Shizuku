@@ -55,4 +55,6 @@
     <string name="notification_adb_pairing_stopped_text">Кôд за упаривање није унет у року од 10 минута. Додирните Покушај поново да бисте поново тражили.</string>
     <string name="home_update_title">Доступно је ажурирање</string>
     <string name="home_update_summary">Изашао је Shizuku %1$s. Додирните да бисте га преузели.</string>
+    <string name="terminal_export_done">Датотеке су извезене</string>
+    <string name="terminal_export_failed">Датотеке није могуће извести</string>
 </resources>

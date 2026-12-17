@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">គ្មានលេខកូដផ្គូផ្គងត្រូវបានបញ្ចូលក្នុងរយៈពេល 10 នាទីទេ។ សូមចុចព្យាយាមម្ដងទៀតដើម្បីស្វែងរកម្ដងទៀត។</string>
     <string name="home_update_title">មានកំណែថ្មី</string>
     <string name="home_update_summary">Shizuku %1$s បានចេញហើយ។ ចុចដើម្បីទាញយក។</string>
+    <string name="terminal_export_done">បាននាំចេញឯកសារ</string>
+    <string name="terminal_export_failed">មិនអាចនាំចេញឯកសារបានទេ</string>
 </resources>

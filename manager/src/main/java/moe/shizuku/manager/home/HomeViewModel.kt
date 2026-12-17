@@ -13,6 +13,7 @@ import moe.shizuku.manager.Manifest
 import moe.shizuku.manager.model.ServiceStatus
 import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.EnvironmentUtils
 import moe.shizuku.manager.utils.UpdateChecker
 import rikka.lifecycle.Resource
 import rikka.shizuku.Shizuku
@@ -26,6 +27,11 @@ class HomeViewModel : ViewModel() {
 
     /** A newer release of this fork, once one is found. */
     val update = _update as LiveData<UpdateChecker.Release?>
+
+    init {
+        // Off the main thread, before the home screen asks for it.
+        viewModelScope.launch(Dispatchers.IO) { EnvironmentUtils.isRooted() }
+    }
 
     /** Looks for a newer release: GitHub is asked once a day at most, see [UpdateChecker]. */
     fun checkForUpdate() {

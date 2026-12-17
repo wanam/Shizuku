@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">Bannent 10 Minutten gouf kee Koppelcode aginn. Tipp op Nach eng Kéier fir nei ze sichen.</string>
     <string name="home_update_title">Update verfügbar</string>
     <string name="home_update_summary">Shizuku %1$s ass eraus. Tipp fir en erofzelueden.</string>
+    <string name="terminal_export_done">Fichieren exportéiert</string>
+    <string name="terminal_export_failed">D\'Fichiere konnten net exportéiert ginn</string>
 </resources>

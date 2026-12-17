@@ -20,4 +20,6 @@
     <string name="notification_adb_pairing_stopped_text">10 minuti jooksul ei sisestatud sidumiskoodi. Uuesti otsimiseks puuduta Proovi uuesti.</string>
     <string name="home_update_title">Värskendus on saadaval</string>
     <string name="home_update_summary">Shizuku %1$s on ilmunud. Allalaadimiseks puuduta.</string>
+    <string name="terminal_export_done">Failid eksporditud</string>
+    <string name="terminal_export_failed">Faile ei õnnestunud eksportida</string>
 </resources>

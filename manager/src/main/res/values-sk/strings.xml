@@ -17,4 +17,6 @@
     <string name="notification_adb_pairing_stopped_text">Do 10 minút nebol zadaný žiadny párovací kód. Klepnutím na Skúsiť znova vyhľadáte znova.</string>
     <string name="home_update_title">K dispozícii je aktualizácia</string>
     <string name="home_update_summary">Vyšlo Shizuku %1$s. Klepnutím ho stiahnete.</string>
+    <string name="terminal_export_done">Súbory exportované</string>
+    <string name="terminal_export_failed">Súbory sa nepodarilo exportovať</string>
 </resources>

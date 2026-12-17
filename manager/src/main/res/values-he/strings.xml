@@ -30,4 +30,6 @@
     <string name="notification_adb_pairing_stopped_text">לא הוזן קוד התאמה בתוך 10 דקות. יש להקיש על ניסיון חוזר כדי לחפש שוב.</string>
     <string name="home_update_title">יש עדכון זמין</string>
     <string name="home_update_summary">Shizuku %1$s יצא. הקישו כדי להוריד.</string>
+    <string name="terminal_export_done">הקבצים יוצאו</string>
+    <string name="terminal_export_failed">לא ניתן לייצא את הקבצים</string>
 </resources>

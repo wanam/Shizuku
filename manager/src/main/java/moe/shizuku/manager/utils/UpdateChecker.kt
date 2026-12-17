@@ -3,6 +3,8 @@ package moe.shizuku.manager.utils
 import android.os.SystemClock
 import androidx.core.content.edit
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.ShizukuSettings
@@ -21,7 +23,13 @@ import java.net.URL
 object UpdateChecker {
 
     /** A release newer than the installed app. */
-    data class Release(val version: String, val url: String)
+    data class Release(val version: String) {
+        /**
+         * Its page, made from its version, which is checked: not an address from the answer, or
+         * from the settings, which a backup brings back, that could lead anywhere.
+         */
+        val url: String get() = "https://github.com/${BuildConfig.UPDATE_REPO}/releases/tag/v$version"
+    }
 
     private const val API = "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases/latest"
     private const val CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
@@ -31,6 +39,7 @@ object UpdateChecker {
 
     private const val KEY_CHECKED_AT = "update_checked_at"
     private const val KEY_VERSION = "update_version"
+    /** Kept by builds before: no longer read, and removed. */
     private const val KEY_URL = "update_url"
 
     private val VERSION = Regex("""^v?(\d+)\.(\d+)\.(\d+)-wanam\.(\d+)$""")
@@ -39,11 +48,14 @@ object UpdateChecker {
     @Volatile
     private var lastCheckElapsed = -1L
 
+    /** One check at a time: callers at once, as the home screen makes on start, share one. */
+    private val checking = Mutex()
+
     /**
      * The newer release, or null when there is none or it can't be told. Asks GitHub only when the
      * last answer is older than a day; otherwise gives that one.
      */
-    suspend fun newerRelease(): Release? = withContext(Dispatchers.IO) {
+    suspend fun newerRelease(): Release? = withContext(Dispatchers.IO) { checking.withLock {
         val prefs = ShizukuSettings.getPreferences()
         val now = System.currentTimeMillis()
         val checkedAt = prefs.getLong(KEY_CHECKED_AT, 0)
@@ -57,14 +69,14 @@ object UpdateChecker {
                 prefs.edit {
                     putLong(KEY_CHECKED_AT, now)
                     putString(KEY_VERSION, latest.version)
-                    putString(KEY_URL, latest.url)
+                    remove(KEY_URL)
                 }
             }
         }
-        val version = prefs.getString(KEY_VERSION, null) ?: return@withContext null
-        val url = prefs.getString(KEY_URL, null) ?: return@withContext null
-        if (isNewer(version, BuildConfig.VERSION_NAME)) Release(version, url) else null
-    }
+        // Checked again: the settings are not only what this wrote.
+        val version = prefs.getString(KEY_VERSION, null)?.takeIf { VERSION.matches(it) } ?: return@withLock null
+        if (isNewer(version, BuildConfig.VERSION_NAME)) Release(version.removePrefix("v")) else null
+    } }
 
     private fun fetchLatest(): Release? {
         val connection = URL(API).openConnection() as HttpURLConnection
@@ -93,10 +105,7 @@ object UpdateChecker {
             val json = JSONObject(body)
             if (json.optBoolean("draft") || json.optBoolean("prerelease")) return null
             val tag = json.optString("tag_name").takeIf { VERSION.matches(it) } ?: return null
-            val url = json.optString("html_url")
-            // Only a page of this repository is opened, whatever the answer says.
-            if (!url.startsWith("https://github.com/${BuildConfig.UPDATE_REPO}/")) return null
-            return Release(tag.removePrefix("v"), url)
+            return Release(tag.removePrefix("v"))
         } finally {
             connection.disconnect()
         }

@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.net.Uri;
+import android.text.TextUtils;
 
 import androidx.browser.customtabs.CustomTabsIntent;
 
@@ -64,9 +65,18 @@ public class CustomTabsHelper {
         }
     }
 
+    /** A page of the documentation, which follows the night mode it is told. */
     public static void launchUrlOrCopy(Context context, String url) {
+        launchUrlOrCopy(context, url, true);
+    }
+
+    /**
+     * Opens [url], or copies it and says so when nothing can open it. [help]: a page of the
+     * documentation, which is told the night mode; other sites are opened as they are.
+     */
+    public static void launchUrlOrCopy(Context context, String url, boolean help) {
         Uri uri = Uri.parse(url);
-        if (!launchHelp(context, uri)) {
+        if (!(help ? launchHelp(context, uri) : launchUrl(context, uri))) {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setData(uri);
 
@@ -78,7 +88,8 @@ public class CustomTabsHelper {
 
                     new MaterialAlertDialogBuilder(context)
                             .setTitle(R.string.dialog_cannot_open_browser_title)
-                            .setMessage(HtmlCompat.fromHtml(context.getString(R.string.toast_copied_to_clipboard_with_text, url)))
+                            // Escaped: the message is HTML, and the address is not.
+                            .setMessage(HtmlCompat.fromHtml(context.getString(R.string.toast_copied_to_clipboard_with_text, TextUtils.htmlEncode(url)), HtmlCompat.FROM_HTML_MODE_LEGACY))
                             .setPositiveButton(android.R.string.ok, null)
                             .show();
                 } catch (Throwable ignored) {

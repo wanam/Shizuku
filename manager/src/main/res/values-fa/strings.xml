@@ -162,4 +162,6 @@
     <string name="notification_adb_pairing_stopped_text">هیچ کد جفت‌سازی‌ای ظرف ۱۰ دقیقه وارد نشد. برای جستجوی دوباره روی «تلاش دوباره» بزنید.</string>
     <string name="home_update_title">به‌روزرسانی در دسترس است</string>
     <string name="home_update_summary">Shizuku %1$s منتشر شد. برای دانلود ضربه بزنید.</string>
+    <string name="terminal_export_done">فایل‌ها برون‌بری شدند</string>
+    <string name="terminal_export_failed">برون‌بری فایل‌ها ممکن نشد</string>
 </resources>

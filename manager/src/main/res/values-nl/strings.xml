@@ -20,4 +20,6 @@
     <string name="notification_adb_pairing_stopped_text">Er is binnen 10 minuten geen koppelingscode ingevoerd. Tik op Opnieuw proberen om opnieuw te zoeken.</string>
     <string name="home_update_title">Update beschikbaar</string>
     <string name="home_update_summary">Shizuku %1$s is uit. Tik om te downloaden.</string>
+    <string name="terminal_export_done">Bestanden geëxporteerd</string>
+    <string name="terminal_export_failed">Kan de bestanden niet exporteren</string>
 </resources>

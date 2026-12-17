@@ -148,4 +148,6 @@
     <string name="notification_adb_pairing_stopped_text">10 分以内にペア設定コードが入力されませんでした。[再試行] をタップすると再度検索します。</string>
     <string name="home_update_title">アップデートがあります</string>
     <string name="home_update_summary">Shizuku %1$s が公開されました。タップしてダウンロードします。</string>
+    <string name="terminal_export_done">ファイルをエクスポートしました</string>
+    <string name="terminal_export_failed">ファイルをエクスポートできませんでした</string>
 </resources>

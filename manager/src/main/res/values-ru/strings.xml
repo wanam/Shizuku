@@ -151,4 +151,6 @@
     <string name="notification_adb_pairing_stopped_text">Код сопряжения не был введён в течение 10 минут. Нажмите «Повторить», чтобы искать снова.</string>
     <string name="home_update_title">Доступно обновление</string>
     <string name="home_update_summary">Вышла версия Shizuku %1$s. Нажмите, чтобы скачать.</string>
+    <string name="terminal_export_done">Файлы экспортированы</string>
+    <string name="terminal_export_failed">Не удалось экспортировать файлы</string>
 </resources>
