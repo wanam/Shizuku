@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s er udkommet. Tryk for at downloade den.</string>
     <string name="terminal_export_done">Filer eksporteret</string>
     <string name="terminal_export_failed">Filerne kunne ikke eksporteres</string>
+    <string name="action_check_update">Søg efter opdateringer</string>
+    <string name="update_up_to_date">Shizuku er opdateret</string>
+    <string name="update_check_failed">Kunne ikke søge efter opdateringer</string>
 </resources>

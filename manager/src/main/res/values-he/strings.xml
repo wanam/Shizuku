@@ -32,4 +32,7 @@
     <string name="home_update_summary">Shizuku %1$s יצא. הקישו כדי להוריד.</string>
     <string name="terminal_export_done">הקבצים יוצאו</string>
     <string name="terminal_export_failed">לא ניתן לייצא את הקבצים</string>
+    <string name="action_check_update">בדיקת עדכונים</string>
+    <string name="update_up_to_date">Shizuku מעודכן</string>
+    <string name="update_check_failed">לא ניתן לבדוק אם יש עדכונים</string>
 </resources>

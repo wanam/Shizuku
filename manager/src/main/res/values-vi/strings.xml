@@ -144,4 +144,7 @@
     <string name="home_update_summary">Đã có Shizuku %1$s. Nhấn để tải xuống.</string>
     <string name="terminal_export_done">Đã xuất tệp</string>
     <string name="terminal_export_failed">Không thể xuất tệp</string>
+    <string name="action_check_update">Kiểm tra bản cập nhật</string>
+    <string name="update_up_to_date">Shizuku đã là bản mới nhất</string>
+    <string name="update_check_failed">Không thể kiểm tra bản cập nhật</string>
 </resources>

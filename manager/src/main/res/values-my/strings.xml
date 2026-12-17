@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s ထွက်ရှိပါပြီ။ ဒေါင်းလုဒ်လုပ်ရန် တို့ပါ။</string>
     <string name="terminal_export_done">ဖိုင်များ ထုတ်ယူပြီးပါပြီ</string>
     <string name="terminal_export_failed">ဖိုင်များ ထုတ်ယူ၍ မရပါ</string>
+    <string name="action_check_update">အပ်ဒိတ်များ စစ်ဆေးရန်</string>
+    <string name="update_up_to_date">Shizuku သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်</string>
+    <string name="update_check_failed">အပ်ဒိတ်များ စစ်ဆေး၍ မရပါ</string>
 </resources>

@@ -153,4 +153,7 @@
     <string name="home_update_summary">Вышла версия Shizuku %1$s. Нажмите, чтобы скачать.</string>
     <string name="terminal_export_done">Файлы экспортированы</string>
     <string name="terminal_export_failed">Не удалось экспортировать файлы</string>
+    <string name="action_check_update">Проверить обновления</string>
+    <string name="update_up_to_date">Shizuku обновлён</string>
+    <string name="update_check_failed">Не удалось проверить обновления</string>
 </resources>

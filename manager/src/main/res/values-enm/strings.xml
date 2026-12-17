@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s is out. Touche to fecche it.</string>
     <string name="terminal_export_done">Filis sent out</string>
     <string name="terminal_export_failed">Coude nat sende out the filis</string>
+    <string name="action_check_update">Seke for newe versiouns</string>
+    <string name="update_up_to_date">Shizuku is newe</string>
+    <string name="update_check_failed">Coude nat seke for newe versiouns</string>
 </resources>

@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s പുറത്തിറങ്ങി. ഡൗൺലോഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="terminal_export_done">ഫയലുകൾ എക്സ്പോർട്ട് ചെയ്തു</string>
     <string name="terminal_export_failed">ഫയലുകൾ എക്സ്പോർട്ട് ചെയ്യാനായില്ല</string>
+    <string name="action_check_update">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുക</string>
+    <string name="update_up_to_date">Shizuku പുതിയ പതിപ്പിലാണ്</string>
+    <string name="update_check_failed">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കാനായില്ല</string>
 </resources>

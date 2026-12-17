@@ -151,4 +151,7 @@
     <string name="home_update_summary">Labas na ang Shizuku %1$s. I-tap para i-download ito.</string>
     <string name="terminal_export_done">Na-export ang mga file</string>
     <string name="terminal_export_failed">Hindi ma-export ang mga file</string>
+    <string name="action_check_update">Tingnan kung may update</string>
+    <string name="update_up_to_date">Updated ang Shizuku</string>
+    <string name="update_check_failed">Hindi matingnan kung may update</string>
 </resources>

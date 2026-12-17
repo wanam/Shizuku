@@ -145,4 +145,7 @@
     <string name="home_update_summary">Shizuku %1$s 已发布。点按即可下载。</string>
     <string name="terminal_export_done">文件已导出</string>
     <string name="terminal_export_failed">无法导出文件</string>
+    <string name="action_check_update">检查更新</string>
+    <string name="update_up_to_date">Shizuku 已是最新版本</string>
+    <string name="update_check_failed">无法检查更新</string>
 </resources>

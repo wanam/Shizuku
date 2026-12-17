@@ -153,4 +153,7 @@
     <string name="home_update_summary">Shizuku %1$s çıktı. İndirmek için dokunun.</string>
     <string name="terminal_export_done">Dosyalar dışa aktarıldı</string>
     <string name="terminal_export_failed">Dosyalar dışa aktarılamadı</string>
+    <string name="action_check_update">Güncellemeleri denetle</string>
+    <string name="update_up_to_date">Shizuku güncel</string>
+    <string name="update_check_failed">Güncellemeler denetlenemedi</string>
 </resources>

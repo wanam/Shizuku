@@ -13,13 +13,16 @@ import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.Toast
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import moe.shizuku.manager.starter.ServerWatchdog
 import moe.shizuku.manager.R
 import moe.shizuku.manager.ShizukuSettings
 import moe.shizuku.manager.app.AppBarActivity
+import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.databinding.AboutDialogBinding
 import moe.shizuku.manager.databinding.HomeActivityBinding
+import moe.shizuku.manager.utils.UpdateChecker
 import moe.shizuku.manager.ktx.toHtml
 import moe.shizuku.manager.management.appsViewModel
 import moe.shizuku.manager.settings.SettingsActivity
@@ -138,7 +141,8 @@ abstract class HomeActivity : AppBarActivity() {
                 binding.sourceCode.movementMethod = LinkMovementMethod.getInstance()
                 binding.sourceCode.text = getString(
                     R.string.about_view_source_code,
-                    "<b><a href=\"https://github.com/RikkaApps/Shizuku\">GitHub</a></b>"
+                    // This fork's repository, where its releases and its source are.
+                    "<b><a href=\"https://github.com/${BuildConfig.UPDATE_REPO}\">GitHub</a></b>"
                 ).toHtml()
                 binding.icon.setImageBitmap(
                     AppIconCache.getOrLoadBitmap(
@@ -152,6 +156,21 @@ abstract class HomeActivity : AppBarActivity() {
                 MaterialAlertDialogBuilder(this)
                     .setView(binding.root)
                     .show()
+                true
+            }
+            R.id.action_check_update -> {
+                homeModel.checkForUpdateNow { outcome ->
+                    when (outcome) {
+                        is UpdateChecker.Outcome.Newer -> {
+                            // The card shows it, with the version and the way to it.
+                            Toast.makeText(this, R.string.home_update_title, Toast.LENGTH_SHORT).show()
+                        }
+                        UpdateChecker.Outcome.UpToDate ->
+                            Toast.makeText(this, R.string.update_up_to_date, Toast.LENGTH_SHORT).show()
+                        UpdateChecker.Outcome.Failed ->
+                            Toast.makeText(this, R.string.update_check_failed, Toast.LENGTH_SHORT).show()
+                    }
+                }
                 true
             }
             R.id.action_stop -> {

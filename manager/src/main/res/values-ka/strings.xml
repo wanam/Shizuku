@@ -28,4 +28,7 @@
     <string name="home_update_summary">გამოვიდა Shizuku %1$s. შეეხეთ ჩამოსატვირთად.</string>
     <string name="terminal_export_done">ფაილები ექსპორტირებულია</string>
     <string name="terminal_export_failed">ფაილების ექსპორტი ვერ მოხერხდა</string>
+    <string name="action_check_update">განახლებების შემოწმება</string>
+    <string name="update_up_to_date">Shizuku განახლებულია</string>
+    <string name="update_check_failed">განახლებების შემოწმება ვერ მოხერხდა</string>
 </resources>

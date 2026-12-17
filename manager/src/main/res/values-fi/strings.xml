@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s on julkaistu. Lataa napauttamalla.</string>
     <string name="terminal_export_done">Tiedostot viety</string>
     <string name="terminal_export_failed">Tiedostoja ei voitu viedä</string>
+    <string name="action_check_update">Tarkista päivitykset</string>
+    <string name="update_up_to_date">Shizuku on ajan tasalla</string>
+    <string name="update_check_failed">Päivityksiä ei voitu tarkistaa</string>
 </resources>

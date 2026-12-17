@@ -22,4 +22,7 @@
     <string name="home_update_summary">Shizuku %1$s is uit. Tik om te downloaden.</string>
     <string name="terminal_export_done">Bestanden geëxporteerd</string>
     <string name="terminal_export_failed">Kan de bestanden niet exporteren</string>
+    <string name="action_check_update">Controleren op updates</string>
+    <string name="update_up_to_date">Shizuku is up-to-date</string>
+    <string name="update_check_failed">Kan niet controleren op updates</string>
 </resources>

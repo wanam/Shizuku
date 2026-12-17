@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s دەرچووە. بۆ داگرتنی دابگرە.</string>
     <string name="terminal_export_done">فایلەکان هەناردە کران</string>
     <string name="terminal_export_failed">نەتوانرا فایلەکان هەناردە بکرێن</string>
+    <string name="action_check_update">پشکنینی نوێکردنەوە</string>
+    <string name="update_up_to_date">Shizuku نوێیە</string>
+    <string name="update_check_failed">نەتوانرا نوێکردنەوە بپشکنرێت</string>
 </resources>

@@ -57,4 +57,7 @@
     <string name="home_update_summary">Изашао је Shizuku %1$s. Додирните да бисте га преузели.</string>
     <string name="terminal_export_done">Датотеке су извезене</string>
     <string name="terminal_export_failed">Датотеке није могуће извести</string>
+    <string name="action_check_update">Провери ажурирања</string>
+    <string name="update_up_to_date">Shizuku је ажуран</string>
+    <string name="update_check_failed">Провера ажурирања није успела</string>
 </resources>

@@ -77,6 +77,9 @@
     <string name="home_learn_more_title">Learn Shizuku</string>
     <string name="home_learn_more_description">Learn how to develop with Shizuku</string>
     <string name="home_update_title">Update available</string>
+    <string name="action_check_update">Check for updates</string>
+    <string name="update_up_to_date">Shizuku is up to date</string>
+    <string name="update_check_failed">Could not check for updates</string>
     <string name="home_update_summary">Shizuku %1$s is out. Tap to download it.</string>
 
     <!-- Home - Adb permissions limited -->

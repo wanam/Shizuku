@@ -128,4 +128,7 @@
     <string name="home_update_summary">Ya está disponible Shizuku %1$s. Toca para descargarlo.</string>
     <string name="terminal_export_done">Archivos exportados</string>
     <string name="terminal_export_failed">No se pudieron exportar los archivos</string>
+    <string name="action_check_update">Buscar actualizaciones</string>
+    <string name="update_up_to_date">Shizuku está actualizado</string>
+    <string name="update_check_failed">No se pudieron buscar actualizaciones</string>
 </resources>

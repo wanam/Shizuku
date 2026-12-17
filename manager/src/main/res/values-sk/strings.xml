@@ -19,4 +19,7 @@
     <string name="home_update_summary">Vyšlo Shizuku %1$s. Klepnutím ho stiahnete.</string>
     <string name="terminal_export_done">Súbory exportované</string>
     <string name="terminal_export_failed">Súbory sa nepodarilo exportovať</string>
+    <string name="action_check_update">Skontrolovať aktualizácie</string>
+    <string name="update_up_to_date">Shizuku je aktuálne</string>
+    <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať</string>
 </resources>

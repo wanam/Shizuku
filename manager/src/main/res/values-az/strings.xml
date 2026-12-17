@@ -143,4 +143,7 @@
     <string name="home_update_summary">Shizuku %1$s çıxıb. Endirmək üçün toxunun.</string>
     <string name="terminal_export_done">Fayllar ixrac edildi</string>
     <string name="terminal_export_failed">Faylları ixrac etmək mümkün olmadı</string>
+    <string name="action_check_update">Yeniləmələri yoxla</string>
+    <string name="update_up_to_date">Shizuku ən son versiyadadır</string>
+    <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı</string>
 </resources>

@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s шықты. Жүктеп алу үшін түртіңіз.</string>
     <string name="terminal_export_done">Файлдар экспортталды</string>
     <string name="terminal_export_failed">Файлдарды экспорттау мүмкін болмады</string>
+    <string name="action_check_update">Жаңартуларды тексеру</string>
+    <string name="update_up_to_date">Shizuku жаңартылған</string>
+    <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады</string>
 </resources>

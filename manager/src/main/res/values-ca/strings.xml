@@ -39,4 +39,7 @@
     <string name="home_update_summary">Ha sortit Shizuku %1$s. Toca per baixar-lo.</string>
     <string name="terminal_export_done">Fitxers exportats</string>
     <string name="terminal_export_failed">No s\'han pogut exportar els fitxers</string>
+    <string name="action_check_update">Cerca actualitzacions</string>
+    <string name="update_up_to_date">Shizuku està actualitzat</string>
+    <string name="update_check_failed">No s\'han pogut cercar actualitzacions</string>
 </resources>

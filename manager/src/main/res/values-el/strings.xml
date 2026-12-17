@@ -38,4 +38,7 @@
     <string name="home_update_summary">Κυκλοφόρησε το Shizuku %1$s. Πατήστε για λήψη.</string>
     <string name="terminal_export_done">Τα αρχεία εξήχθησαν</string>
     <string name="terminal_export_failed">Δεν ήταν δυνατή η εξαγωγή των αρχείων</string>
+    <string name="action_check_update">Έλεγχος για ενημερώσεις</string>
+    <string name="update_up_to_date">Το Shizuku είναι ενημερωμένο</string>
+    <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</string>
 </resources>

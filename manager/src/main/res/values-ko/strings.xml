@@ -150,4 +150,7 @@
     <string name="home_update_summary">Shizuku %1$s 버전이 나왔습니다. 탭하여 다운로드하세요.</string>
     <string name="terminal_export_done">파일을 내보냈습니다</string>
     <string name="terminal_export_failed">파일을 내보낼 수 없습니다</string>
+    <string name="action_check_update">업데이트 확인</string>
+    <string name="update_up_to_date">Shizuku가 최신 버전입니다</string>
+    <string name="update_check_failed">업데이트를 확인할 수 없습니다</string>
 </resources>

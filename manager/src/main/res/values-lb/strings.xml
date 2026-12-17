@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s ass eraus. Tipp fir en erofzelueden.</string>
     <string name="terminal_export_done">Fichieren exportéiert</string>
     <string name="terminal_export_failed">D\'Fichiere konnten net exportéiert ginn</string>
+    <string name="action_check_update">No Updates sichen</string>
+    <string name="update_up_to_date">Shizuku ass um neiste Stand</string>
+    <string name="update_check_failed">Et konnt net no Updates gesicht ginn</string>
 </resources>

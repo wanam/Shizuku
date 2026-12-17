@@ -28,4 +28,7 @@
     <string name="home_update_summary">Shizuku %1$s প্রকাশিত হয়েছে। ডাউনলোড করতে ট্যাপ করুন।</string>
     <string name="terminal_export_done">ফাইল রপ্তানি হয়েছে</string>
     <string name="terminal_export_failed">ফাইল রপ্তানি করা যায়নি</string>
+    <string name="action_check_update">আপডেট খুঁজুন</string>
+    <string name="update_up_to_date">Shizuku হালনাগাদ আছে</string>
+    <string name="update_check_failed">আপডেট খোঁজা যায়নি</string>
 </resources>

@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s విడుదలైంది. డౌన్‌లోడ్ చేయడానికి నొక్కండి.</string>
     <string name="terminal_export_done">ఫైల్‌లు ఎగుమతి అయ్యాయి</string>
     <string name="terminal_export_failed">ఫైల్‌లను ఎగుమతి చేయలేకపోయాము</string>
+    <string name="action_check_update">అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
+    <string name="update_up_to_date">Shizuku తాజాగా ఉంది</string>
+    <string name="update_check_failed">అప్‌డేట్‌ల కోసం తనిఖీ చేయలేకపోయాము</string>
 </resources>

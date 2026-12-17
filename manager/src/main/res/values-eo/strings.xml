@@ -39,4 +39,7 @@
     <string name="home_update_summary">Shizuku %1$s aperis. Tuŝetu por elŝuti ĝin.</string>
     <string name="terminal_export_done">Dosieroj eksportitaj</string>
     <string name="terminal_export_failed">Ne eblis eksporti la dosierojn</string>
+    <string name="action_check_update">Kontroli ĝisdatigojn</string>
+    <string name="update_up_to_date">Shizuku estas ĝisdata</string>
+    <string name="update_check_failed">Ne eblis kontroli ĝisdatigojn</string>
 </resources>

@@ -19,4 +19,7 @@
     <string name="home_update_summary">Iznācis Shizuku %1$s. Pieskarieties, lai lejupielādētu.</string>
     <string name="terminal_export_done">Faili eksportēti</string>
     <string name="terminal_export_failed">Failus neizdevās eksportēt</string>
+    <string name="action_check_update">Pārbaudīt atjauninājumus</string>
+    <string name="update_up_to_date">Shizuku ir atjaunināts</string>
+    <string name="update_check_failed">Neizdevās pārbaudīt atjauninājumus</string>
 </resources>

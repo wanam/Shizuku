@@ -33,6 +33,21 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) { EnvironmentUtils.isRooted() }
     }
 
+    /**
+     * Asks GitHub now, as the user asked, and shows the update card if there is a newer release.
+     * [onResult] gets what was found, on the main thread.
+     */
+    fun checkForUpdateNow(onResult: (UpdateChecker.Outcome) -> Unit) {
+        viewModelScope.launch {
+            val outcome = UpdateChecker.checkNow()
+            if (outcome !is UpdateChecker.Outcome.Failed) {
+                val release = (outcome as? UpdateChecker.Outcome.Newer)?.release
+                if (release != _update.value) _update.value = release
+            }
+            onResult(outcome)
+        }
+    }
+
     /** Looks for a newer release: GitHub is asked once a day at most, see [UpdateChecker]. */
     fun checkForUpdate() {
         viewModelScope.launch {

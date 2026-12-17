@@ -150,4 +150,7 @@
     <string name="home_update_summary">Shizuku %1$s telah rilis. Ketuk untuk mengunduhnya.</string>
     <string name="terminal_export_done">File diekspor</string>
     <string name="terminal_export_failed">Tidak dapat mengekspor file</string>
+    <string name="action_check_update">Periksa pembaruan</string>
+    <string name="update_up_to_date">Shizuku sudah versi terbaru</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan</string>
 </resources>

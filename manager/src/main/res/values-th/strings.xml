@@ -150,4 +150,7 @@
     <string name="home_update_summary">Shizuku %1$s ออกแล้ว แตะเพื่อดาวน์โหลด</string>
     <string name="terminal_export_done">ส่งออกไฟล์แล้ว</string>
     <string name="terminal_export_failed">ส่งออกไฟล์ไม่ได้</string>
+    <string name="action_check_update">ตรวจหาอัปเดต</string>
+    <string name="update_up_to_date">Shizuku เป็นเวอร์ชันล่าสุดแล้ว</string>
+    <string name="update_check_failed">ตรวจหาอัปเดตไม่ได้</string>
 </resources>

@@ -27,4 +27,7 @@
     <string name="home_update_summary">Shizuku %1$s வெளியானது. பதிவிறக்க தட்டவும்.</string>
     <string name="terminal_export_done">கோப்புகள் ஏற்றுமதி செய்யப்பட்டன</string>
     <string name="terminal_export_failed">கோப்புகளை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="action_check_update">புதுப்பிப்புகளைச் சரிபார்</string>
+    <string name="update_up_to_date">Shizuku புதுப்பித்த நிலையில் உள்ளது</string>
+    <string name="update_check_failed">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை</string>
 </resources>

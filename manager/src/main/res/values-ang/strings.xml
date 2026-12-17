@@ -24,4 +24,7 @@
     <string name="home_update_summary">Shizuku %1$s is ūt. Hrīn tō niðerhlæstenne.</string>
     <string name="terminal_export_done">Ymelu ūtgesend</string>
     <string name="terminal_export_failed">Ne mihte þā ymelu ūtsendan</string>
+    <string name="action_check_update">Sēc nīwunga</string>
+    <string name="update_up_to_date">Shizuku is nīwe</string>
+    <string name="update_check_failed">Ne mihte nīwunga sēcan</string>
 </resources>

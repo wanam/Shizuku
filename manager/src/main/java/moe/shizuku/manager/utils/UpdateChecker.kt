@@ -61,22 +61,47 @@ object UpdateChecker {
         val checkedAt = prefs.getLong(KEY_CHECKED_AT, 0)
         val due = now - checkedAt !in 0 until CHECK_INTERVAL_MS
         if (due && (lastCheckElapsed < 0 || SystemClock.elapsedRealtime() - lastCheckElapsed > 60_000)) {
-            lastCheckElapsed = SystemClock.elapsedRealtime()
-            val latest = runCatching { fetchLatest() }
-                .onFailure { LOGGER.w("update check: ${it.message}") }
-                .getOrNull()
-            if (latest != null) {
-                prefs.edit {
-                    putLong(KEY_CHECKED_AT, now)
-                    putString(KEY_VERSION, latest.version)
-                    remove(KEY_URL)
-                }
-            }
+            fetchAndKeepLocked(now)
         }
-        // Checked again: the settings are not only what this wrote.
-        val version = prefs.getString(KEY_VERSION, null)?.takeIf { VERSION.matches(it) } ?: return@withLock null
-        if (isNewer(version, BuildConfig.VERSION_NAME)) Release(version.removePrefix("v")) else null
+        keptNewerRelease()
     } }
+
+    /** What a check asked for by the user found. */
+    sealed class Outcome {
+        data class Newer(val release: Release) : Outcome()
+        object UpToDate : Outcome()
+        object Failed : Outcome()
+    }
+
+    /**
+     * Asks GitHub now, whenever the last answer came: the user asked. Without this, a release
+     * published after the day's check was not seen until the next day.
+     */
+    suspend fun checkNow(): Outcome = withContext(Dispatchers.IO) { checking.withLock {
+        if (!fetchAndKeepLocked(System.currentTimeMillis())) return@withLock Outcome.Failed
+        keptNewerRelease()?.let { Outcome.Newer(it) } ?: Outcome.UpToDate
+    } }
+
+    /** Asks GitHub for the latest release and keeps its version. Returns whether it answered. */
+    private fun fetchAndKeepLocked(now: Long): Boolean {
+        lastCheckElapsed = SystemClock.elapsedRealtime()
+        val latest = runCatching { fetchLatest() }
+            .onFailure { LOGGER.w("update check: ${it.message}") }
+            .getOrNull() ?: return false
+        ShizukuSettings.getPreferences().edit {
+            putLong(KEY_CHECKED_AT, now)
+            putString(KEY_VERSION, latest.version)
+            remove(KEY_URL)
+        }
+        return true
+    }
+
+    private fun keptNewerRelease(): Release? {
+        // Checked again: the settings are not only what this wrote.
+        val version = ShizukuSettings.getPreferences().getString(KEY_VERSION, null)
+            ?.takeIf { VERSION.matches(it) } ?: return null
+        return if (isNewer(version, BuildConfig.VERSION_NAME)) Release(version.removePrefix("v")) else null
+    }
 
     private fun fetchLatest(): Release? {
         val connection = URL(API).openConnection() as HttpURLConnection

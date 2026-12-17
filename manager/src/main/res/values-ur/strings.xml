@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s جاری ہو گیا ہے۔ ڈاؤن لوڈ کرنے کے لیے تھپتھپائیں۔</string>
     <string name="terminal_export_done">فائلیں برآمد ہو گئیں</string>
     <string name="terminal_export_failed">فائلیں برآمد نہیں ہو سکیں</string>
+    <string name="action_check_update">اپ ڈیٹس چیک کریں</string>
+    <string name="update_up_to_date">Shizuku تازہ ترین ہے</string>
+    <string name="update_check_failed">اپ ڈیٹس چیک نہیں ہو سکیں</string>
 </resources>

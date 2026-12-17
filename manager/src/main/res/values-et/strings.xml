@@ -22,4 +22,7 @@
     <string name="home_update_summary">Shizuku %1$s on ilmunud. Allalaadimiseks puuduta.</string>
     <string name="terminal_export_done">Failid eksporditud</string>
     <string name="terminal_export_failed">Faile ei õnnestunud eksportida</string>
+    <string name="action_check_update">Otsi värskendusi</string>
+    <string name="update_up_to_date">Shizuku on ajakohane</string>
+    <string name="update_check_failed">Värskendusi ei õnnestunud otsida</string>
 </resources>

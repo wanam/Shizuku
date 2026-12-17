@@ -24,4 +24,7 @@
     <string name="home_update_summary">Shizuku %1$s telah dikeluarkan. Ketik untuk memuat turun.</string>
     <string name="terminal_export_done">Fail dieksport</string>
     <string name="terminal_export_failed">Tidak dapat mengeksport fail</string>
+    <string name="action_check_update">Semak kemas kini</string>
+    <string name="update_up_to_date">Shizuku sudah dikemas kini</string>
+    <string name="update_check_failed">Tidak dapat menyemak kemas kini</string>
 </resources>

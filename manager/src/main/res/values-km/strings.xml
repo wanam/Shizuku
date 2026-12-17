@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s បានចេញហើយ។ ចុចដើម្បីទាញយក។</string>
     <string name="terminal_export_done">បាននាំចេញឯកសារ</string>
     <string name="terminal_export_failed">មិនអាចនាំចេញឯកសារបានទេ</string>
+    <string name="action_check_update">ពិនិត្យរកកំណែថ្មី</string>
+    <string name="update_up_to_date">Shizuku ជាកំណែថ្មីបំផុត</string>
+    <string name="update_check_failed">មិនអាចពិនិត្យរកកំណែថ្មីបានទេ</string>
 </resources>

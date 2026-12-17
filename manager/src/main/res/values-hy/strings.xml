@@ -104,4 +104,7 @@
     <string name="home_update_summary">Թողարկվել է Shizuku %1$s։ Հպեք՝ ներբեռնելու համար։</string>
     <string name="terminal_export_done">Ֆայլերն արտահանվեցին</string>
     <string name="terminal_export_failed">Չհաջողվեց արտահանել ֆայլերը</string>
+    <string name="action_check_update">Ստուգել թարմացումները</string>
+    <string name="update_up_to_date">Shizuku-ն թարմ է</string>
+    <string name="update_check_failed">Չհաջողվեց ստուգել թարմացումները</string>
 </resources>

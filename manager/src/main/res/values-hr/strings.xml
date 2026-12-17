@@ -19,4 +19,7 @@
     <string name="home_update_summary">Izašao je Shizuku %1$s. Dodirnite za preuzimanje.</string>
     <string name="terminal_export_done">Datoteke izvezene</string>
     <string name="terminal_export_failed">Datoteke nije bilo moguće izvesti</string>
+    <string name="action_check_update">Provjeri ažuriranja</string>
+    <string name="update_up_to_date">Shizuku je ažuran</string>
+    <string name="update_check_failed">Provjera ažuriranja nije uspjela</string>
 </resources>

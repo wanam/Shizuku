@@ -164,4 +164,7 @@ A %1$s segítségével bármely terminálalkalmazásban csatlakozhat a Shizuku �
     <string name="home_update_summary">Megjelent a(z) Shizuku %1$s. Koppintson a letöltéshez.</string>
     <string name="terminal_export_done">Fájlok exportálva</string>
     <string name="terminal_export_failed">Nem sikerült exportálni a fájlokat</string>
+    <string name="action_check_update">Frissítések keresése</string>
+    <string name="update_up_to_date">A Shizuku naprakész</string>
+    <string name="update_check_failed">Nem sikerült frissítéseket keresni</string>
 </resources>

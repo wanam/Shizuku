@@ -19,4 +19,7 @@
     <string name="home_update_summary">Shizuku %1$s ବାହାରିଛି। ଡାଉନଲୋଡ୍ କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।</string>
     <string name="terminal_export_done">ଫାଇଲଗୁଡ଼ିକ ରପ୍ତାନି ହେଲା</string>
     <string name="terminal_export_failed">ଫାଇଲଗୁଡ଼ିକ ରପ୍ତାନି କରାଯାଇପାରିଲା ନାହିଁ</string>
+    <string name="action_check_update">ଅପଡେଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ</string>
+    <string name="update_up_to_date">Shizuku ଅପ୍-ଟୁ-ଡେଟ୍ ଅଛି</string>
+    <string name="update_check_failed">ଅପଡେଟ୍ ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ</string>
 </resources>

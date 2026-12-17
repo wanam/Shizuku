@@ -164,4 +164,7 @@
     <string name="home_update_summary">Shizuku %1$s منتشر شد. برای دانلود ضربه بزنید.</string>
     <string name="terminal_export_done">فایل‌ها برون‌بری شدند</string>
     <string name="terminal_export_failed">برون‌بری فایل‌ها ممکن نشد</string>
+    <string name="action_check_update">بررسی به‌روزرسانی</string>
+    <string name="update_up_to_date">Shizuku به‌روز است</string>
+    <string name="update_check_failed">بررسی به‌روزرسانی ممکن نشد</string>
 </resources>
