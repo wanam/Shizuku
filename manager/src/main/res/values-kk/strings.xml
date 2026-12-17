@@ -15,4 +15,6 @@
     <string name="notification_boot_start_failed_no_binder">Сервер басталды, бірақ жауап бермеді.</string>
     <string name="notification_adb_pairing_stopped_title">Жұптау тоқтатылды</string>
     <string name="notification_adb_pairing_stopped_text">10 минут ішінде жұптау коды енгізілмеді. Қайта іздеу үшін Қайталау түймесін түртіңіз.</string>
+    <string name="home_update_title">Жаңарту бар</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s шықты. Жүктеп алу үшін түртіңіз.</string>
 </resources>

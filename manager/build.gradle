@@ -16,6 +16,8 @@ android {
         applicationId "moe.shizuku.privileged.api"
         versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
+        // Where this fork's releases are published, which the update check reads.
+        buildConfigField "String", "UPDATE_REPO", '"wanam/Shizuku"'
         externalNativeBuild {
             cmake {
                 arguments '-DANDROID_STL=none'

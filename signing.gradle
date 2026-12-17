@@ -1,6 +1,14 @@
 def ksFile = rootProject.file('signing.properties')
 def props = new Properties()
-if (ksFile.canRead()) {
+// The key can also come from the environment, so that its password is never written to a file:
+// SHIZUKU_KS_FILE, SHIZUKU_KS_ALIAS and SHIZUKU_KS_PASS (the key's password is the store's).
+def envKs = System.getenv('SHIZUKU_KS_FILE')
+if (envKs) {
+    android.signingConfigs.sign.storeFile file(envKs)
+    android.signingConfigs.sign.storePassword System.getenv('SHIZUKU_KS_PASS')
+    android.signingConfigs.sign.keyAlias System.getenv('SHIZUKU_KS_ALIAS')
+    android.signingConfigs.sign.keyPassword System.getenv('SHIZUKU_KS_PASS')
+} else if (ksFile.canRead()) {
     props.load(new FileInputStream(ksFile))
 
     if (props != null) {
@@ -28,6 +36,6 @@ gradle.taskGraph.whenReady { graph ->
     def sign = android.signingConfigs.sign
     def debug = android.signingConfigs.debug
     if (sign.storeFile == null || (debug.storeFile != null && sign.storeFile.canonicalPath == debug.storeFile.canonicalPath)) {
-        throw new GradleException("A release build needs a signing key: set signing.properties (KEYSTORE_FILE, KEYSTORE_PASSWORD, KEYSTORE_ALIAS, KEYSTORE_ALIAS_PASSWORD).")
+        throw new GradleException("A release build needs a signing key: set SHIZUKU_KS_FILE, SHIZUKU_KS_ALIAS and SHIZUKU_KS_PASS, or signing.properties (KEYSTORE_FILE, KEYSTORE_PASSWORD, KEYSTORE_ALIAS, KEYSTORE_ALIAS_PASSWORD).")
     }
 }

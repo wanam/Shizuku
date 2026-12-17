@@ -146,4 +146,6 @@
     <string name="notification_boot_start_failed_no_binder">Server byl spuštěn, ale neodpověděl.</string>
     <string name="notification_adb_pairing_stopped_title">Párování zastaveno</string>
     <string name="notification_adb_pairing_stopped_text">Během 10 minut nebyl zadán žádný párovací kód. Klepnutím na Zkusit znovu začnete hledat znovu.</string>
+    <string name="home_update_title">Je dostupná aktualizace</string>
+    <string name="home_update_summary">Vyšlo Shizuku-wanam %1$s. Klepnutím jej stáhnete.</string>
 </resources>

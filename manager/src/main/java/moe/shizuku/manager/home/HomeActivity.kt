@@ -88,6 +88,9 @@ abstract class HomeActivity : AppBarActivity() {
                 }
             }
         }
+        homeModel.update.observe(this) {
+            adapter.updateData()
+        }
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
                 adapter.updateData()
@@ -111,6 +114,7 @@ abstract class HomeActivity : AppBarActivity() {
 
     private fun checkServerStatus() {
         homeModel.reload()
+        homeModel.checkForUpdate()
     }
 
     override fun onDestroy() {

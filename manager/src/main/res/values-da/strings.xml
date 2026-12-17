@@ -15,4 +15,6 @@
     <string name="notification_boot_start_failed_no_binder">Serveren blev startet, men svarede ikke.</string>
     <string name="notification_adb_pairing_stopped_title">Parring stoppet</string>
     <string name="notification_adb_pairing_stopped_text">Der blev ikke indtastet nogen parringskode inden for 10 minutter. Tryk på Prøv igen for at søge igen.</string>
+    <string name="home_update_title">Opdatering tilgængelig</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s er udkommet. Tryk for at downloade den.</string>
 </resources>

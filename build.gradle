@@ -41,10 +41,10 @@ def git = { String... args ->
         workingDir = rootDir
     }.standardOutput.asText.get().trim()
 }
-def gitCommitId = git('rev-parse', '--short', 'HEAD')
 def gitCommitCount = Integer.parseInt(git('rev-list', '--count', 'HEAD'))
 def baseVersionName = "${api_version_major}.6.0"
 ext {
     versionCode = gitCommitCount
-    versionName = "${baseVersionName}.r${gitCommitCount}.${gitCommitId}"
+    // This fork's own versions: upstream's, then its release number (see gradle.properties).
+    versionName = "${baseVersionName}-wanam.${wanam_release}"
 }

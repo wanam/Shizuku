@@ -18,4 +18,6 @@
     <string name="notification_boot_start_failed_no_binder">De server is gestart maar reageerde niet.</string>
     <string name="notification_adb_pairing_stopped_title">Koppelen gestopt</string>
     <string name="notification_adb_pairing_stopped_text">Er is binnen 10 minuten geen koppelingscode ingevoerd. Tik op Opnieuw proberen om opnieuw te zoeken.</string>
+    <string name="home_update_title">Update beschikbaar</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s is uit. Tik om te downloaden.</string>
 </resources>

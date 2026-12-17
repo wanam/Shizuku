@@ -146,4 +146,6 @@
     <string name="notification_boot_start_failed_no_binder">서버가 시작되었지만 응답하지 않았습니다.</string>
     <string name="notification_adb_pairing_stopped_title">페어링이 중지됨</string>
     <string name="notification_adb_pairing_stopped_text">10분 안에 페어링 코드가 입력되지 않았습니다. 다시 검색하려면 재시도를 탭하세요.</string>
+    <string name="home_update_title">업데이트 있음</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s 버전이 나왔습니다. 탭하여 다운로드하세요.</string>
 </resources>

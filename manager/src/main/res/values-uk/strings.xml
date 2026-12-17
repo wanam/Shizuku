@@ -149,4 +149,6 @@
     <string name="notification_boot_start_failed_no_binder">Сервер запущено, але він не відповів.</string>
     <string name="notification_adb_pairing_stopped_title">Створення пари зупинено</string>
     <string name="notification_adb_pairing_stopped_text">Протягом 10 хвилин не введено код створення пари. Натисніть «Повторити», щоб шукати знову.</string>
+    <string name="home_update_title">Доступне оновлення</string>
+    <string name="home_update_summary">Вийшла версія Shizuku-wanam %1$s. Торкніться, щоб завантажити.</string>
 </resources>

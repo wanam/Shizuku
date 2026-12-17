@@ -35,4 +35,6 @@
     <string name="notification_boot_start_failed_no_binder">La servilo estis lanĉita sed ne respondis.</string>
     <string name="notification_adb_pairing_stopped_title">Parigo ĉesis</string>
     <string name="notification_adb_pairing_stopped_text">Neniu pariga kodo estis enigita dum 10 minutoj. Tuŝu Reprovi por serĉi denove.</string>
+    <string name="home_update_title">Ĝisdatigo disponeblas</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s aperis. Tuŝetu por elŝuti ĝin.</string>
 </resources>

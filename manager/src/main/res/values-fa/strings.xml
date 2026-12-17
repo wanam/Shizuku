@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Shizuku</string>
+    <string name="app_name" translatable="false">Shizuku-wanam</string>
     <!-- To translators: you can leave your here -->
     <string name="translation_contributors">@Fardin_Ahmadyy</string>
     <!-- Home - Status -->
@@ -160,4 +160,6 @@
     <string name="notification_boot_start_failed_no_binder">سرور شروع شد اما پاسخ نداد.</string>
     <string name="notification_adb_pairing_stopped_title">جفت‌سازی متوقف شد</string>
     <string name="notification_adb_pairing_stopped_text">هیچ کد جفت‌سازی‌ای ظرف ۱۰ دقیقه وارد نشد. برای جستجوی دوباره روی «تلاش دوباره» بزنید.</string>
+    <string name="home_update_title">به‌روزرسانی در دسترس است</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s منتشر شد. برای دانلود ضربه بزنید.</string>
 </resources>

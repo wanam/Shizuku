@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Shizuku</string>
+    <string name="app_name" translatable="false">Shizuku-wanam</string>
 
     <!-- To translators: you can leave your here -->
     <string name="translation_contributors" />
@@ -76,6 +76,8 @@
     <!-- Home - Learn more -->
     <string name="home_learn_more_title">Learn Shizuku</string>
     <string name="home_learn_more_description">Learn how to develop with Shizuku</string>
+    <string name="home_update_title">Update available</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s is out. Tap to download it.</string>
 
     <!-- Home - Adb permissions limited -->
     <string name="home_adb_is_limited_title">You need to take an extra step</string>

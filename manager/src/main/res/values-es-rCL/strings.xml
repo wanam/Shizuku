@@ -36,4 +36,6 @@
     <string name="notification_boot_start_failed_no_binder">El servidor se inició, pero no respondió.</string>
     <string name="notification_adb_pairing_stopped_title">Vinculación detenida</string>
     <string name="notification_adb_pairing_stopped_text">No se introdujo ningún código de vinculación en 10 minutos. Toca Reintentar para buscar de nuevo.</string>
+    <string name="home_update_title">Actualización disponible</string>
+    <string name="home_update_summary">Ya está disponible Shizuku-wanam %1$s. Toca para descargarlo.</string>
 </resources>

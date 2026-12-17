@@ -139,4 +139,6 @@
     <string name="notification_boot_start_failed_no_binder">Server başladıldı, amma cavab vermədi.</string>
     <string name="notification_adb_pairing_stopped_title">Cütləşmə dayandırıldı</string>
     <string name="notification_adb_pairing_stopped_text">10 dəqiqə ərzində cütləşmə kodu daxil edilmədi. Yenidən axtarmaq üçün Yenidən cəhd et-ə toxunun.</string>
+    <string name="home_update_title">Yeniləmə var</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s çıxıb. Endirmək üçün toxunun.</string>
 </resources>

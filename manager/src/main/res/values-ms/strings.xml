@@ -20,4 +20,6 @@
     <string name="notification_boot_start_failed_no_binder">Pelayan telah dimulakan tetapi tidak menjawab.</string>
     <string name="notification_adb_pairing_stopped_title">Penggandingan dihentikan</string>
     <string name="notification_adb_pairing_stopped_text">Tiada kod penggandingan dimasukkan dalam masa 10 minit. Ketik Cuba lagi untuk mencari semula.</string>
+    <string name="home_update_title">Kemas kini tersedia</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s telah dikeluarkan. Ketik untuk memuat turun.</string>
 </resources>

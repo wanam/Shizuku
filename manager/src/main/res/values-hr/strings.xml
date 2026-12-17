@@ -15,4 +15,6 @@
     <string name="notification_boot_start_failed_no_binder">Poslužitelj je pokrenut, ali nije odgovorio.</string>
     <string name="notification_adb_pairing_stopped_title">Uparivanje zaustavljeno</string>
     <string name="notification_adb_pairing_stopped_text">Kod za uparivanje nije unesen unutar 10 minuta. Dodirnite Pokušaj ponovno za novo traženje.</string>
+    <string name="home_update_title">Dostupno je ažuriranje</string>
+    <string name="home_update_summary">Izašao je Shizuku-wanam %1$s. Dodirnite za preuzimanje.</string>
 </resources>

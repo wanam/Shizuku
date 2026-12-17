@@ -148,4 +148,6 @@
     <string name="notification_boot_start_failed_no_binder">Serverul a fost pornit, dar nu a răspuns.</string>
     <string name="notification_adb_pairing_stopped_title">Asocierea s-a oprit</string>
     <string name="notification_adb_pairing_stopped_text">Nu s-a introdus niciun cod de asociere în 10 minute. Atinge Reîncearcă pentru a căuta din nou.</string>
+    <string name="home_update_title">Actualizare disponibilă</string>
+    <string name="home_update_summary">A apărut Shizuku-wanam %1$s. Atingeți pentru a-l descărca.</string>
 </resources>

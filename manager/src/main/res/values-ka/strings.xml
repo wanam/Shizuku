@@ -24,4 +24,6 @@
     <string name="notification_boot_start_failed_no_binder">სერვერი გაეშვა, მაგრამ არ უპასუხა.</string>
     <string name="notification_adb_pairing_stopped_title">დაწყვილება შეჩერდა</string>
     <string name="notification_adb_pairing_stopped_text">10 წუთის განმავლობაში დაწყვილების კოდი არ შეყვანილა. ხელახლა მოსაძებნად შეეხეთ ხელახლა ცდას.</string>
+    <string name="home_update_title">განახლება ხელმისაწვდომია</string>
+    <string name="home_update_summary">გამოვიდა Shizuku-wanam %1$s. შეეხეთ ჩამოსატვირთად.</string>
 </resources>

@@ -13,6 +13,7 @@ import moe.shizuku.manager.Manifest
 import moe.shizuku.manager.model.ServiceStatus
 import moe.shizuku.manager.utils.Logger.LOGGER
 import moe.shizuku.manager.utils.ShizukuSystemApis
+import moe.shizuku.manager.utils.UpdateChecker
 import rikka.lifecycle.Resource
 import rikka.shizuku.Shizuku
 
@@ -20,6 +21,19 @@ class HomeViewModel : ViewModel() {
 
     private val _serviceStatus = MutableLiveData<Resource<ServiceStatus>>()
     val serviceStatus = _serviceStatus as LiveData<Resource<ServiceStatus>>
+
+    private val _update = MutableLiveData<UpdateChecker.Release?>()
+
+    /** A newer release of this fork, once one is found. */
+    val update = _update as LiveData<UpdateChecker.Release?>
+
+    /** Looks for a newer release: GitHub is asked once a day at most, see [UpdateChecker]. */
+    fun checkForUpdate() {
+        viewModelScope.launch {
+            val release = UpdateChecker.newerRelease()
+            if (release != _update.value) _update.value = release
+        }
+    }
 
     private fun load(): ServiceStatus {
         if (!Shizuku.pingBinder()) {

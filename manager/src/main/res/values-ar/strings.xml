@@ -152,4 +152,6 @@
     <string name="notification_boot_start_failed_no_binder">تم تشغيل الخادم لكنه لم يستجب.</string>
     <string name="notification_adb_pairing_stopped_title">توقف الإقران</string>
     <string name="notification_adb_pairing_stopped_text">لم يُدخل رمز إقران خلال 10 دقائق. انقر على إعادة المحاولة للبحث مجددًا.</string>
+    <string name="home_update_title">يتوفر تحديث</string>
+    <string name="home_update_summary">صدر Shizuku-wanam %1$s. انقر لتنزيله.</string>
 </resources>

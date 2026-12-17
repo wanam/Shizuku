@@ -15,4 +15,6 @@
     <string name="notification_boot_start_failed_no_binder">Servern startades men svarade inte.</string>
     <string name="notification_adb_pairing_stopped_title">Parkopplingen stoppades</string>
     <string name="notification_adb_pairing_stopped_text">Ingen parkopplingskod angavs inom 10 minuter. Tryck på Försök igen för att söka igen.</string>
+    <string name="home_update_title">Uppdatering tillgänglig</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s har släppts. Tryck för att ladda ned den.</string>
 </resources>

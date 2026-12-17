@@ -20,4 +20,6 @@
     <string name="notification_boot_start_failed_no_binder">Se þegn wæs onginnen ac ne andswarode.</string>
     <string name="notification_adb_pairing_stopped_title">Gesamnung ālǣten</string>
     <string name="notification_adb_pairing_stopped_text">Nān gesamnungtācn wæs ingeset binnan 10 minutum. Hrīn Retry tō sēcenne eft.</string>
+    <string name="home_update_title">Nīwung gearu</string>
+    <string name="home_update_summary">Shizuku-wanam %1$s is ūt. Hrīn tō niðerhlæstenne.</string>
 </resources>
