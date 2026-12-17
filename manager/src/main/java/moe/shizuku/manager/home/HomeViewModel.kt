@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
+import java.util.concurrent.atomic.AtomicBoolean
 import moe.shizuku.manager.BuildConfig
 import moe.shizuku.manager.Manifest
 import moe.shizuku.manager.model.ServiceStatus
@@ -33,18 +35,37 @@ class HomeViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) { EnvironmentUtils.isRooted() }
     }
 
+    /** What a check asked for by the user found, for the screen showing then to say once. */
+    class CheckResult(private val outcome: UpdateChecker.Outcome) {
+        private val taken = AtomicBoolean()
+
+        /** The outcome, the first time only: a screen made again does not say it twice. */
+        fun take(): UpdateChecker.Outcome? = if (taken.compareAndSet(false, true)) outcome else null
+    }
+
+    private val _updateCheckResult = MutableLiveData<CheckResult>()
+
+    /**
+     * The result of [checkForUpdateNow]. Observed by the screen: a callback passed in kept the
+     * screen it came from, closed or turned since, until GitHub answered.
+     */
+    val updateCheckResult = _updateCheckResult as LiveData<CheckResult>
+
+    private var updateCheck: Job? = null
+
     /**
      * Asks GitHub now, as the user asked, and shows the update card if there is a newer release.
-     * [onResult] gets what was found, on the main thread.
+     * Taps while a check is under way are that check: each one queued another request.
      */
-    fun checkForUpdateNow(onResult: (UpdateChecker.Outcome) -> Unit) {
-        viewModelScope.launch {
+    fun checkForUpdateNow() {
+        if (updateCheck?.isActive == true) return
+        updateCheck = viewModelScope.launch {
             val outcome = UpdateChecker.checkNow()
             if (outcome !is UpdateChecker.Outcome.Failed) {
                 val release = (outcome as? UpdateChecker.Outcome.Newer)?.release
                 if (release != _update.value) _update.value = release
             }
-            onResult(outcome)
+            _updateCheckResult.value = CheckResult(outcome)
         }
     }
 

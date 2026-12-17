@@ -93,6 +93,15 @@ abstract class HomeActivity : AppBarActivity() {
         homeModel.update.observe(this) {
             adapter.updateData()
         }
+        homeModel.updateCheckResult.observe(this) { result ->
+            val text = when (result.take() ?: return@observe) {
+                // The card shows it, with the version and the way to it.
+                is UpdateChecker.Outcome.Newer -> R.string.home_update_title
+                UpdateChecker.Outcome.UpToDate -> R.string.update_up_to_date
+                UpdateChecker.Outcome.Failed -> R.string.update_check_failed
+            }
+            Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+        }
         appsModel.grantedCount.observe(this) {
             if (it.status == Status.SUCCESS) {
                 adapter.updateData()
@@ -159,18 +168,7 @@ abstract class HomeActivity : AppBarActivity() {
                 true
             }
             R.id.action_check_update -> {
-                homeModel.checkForUpdateNow { outcome ->
-                    when (outcome) {
-                        is UpdateChecker.Outcome.Newer -> {
-                            // The card shows it, with the version and the way to it.
-                            Toast.makeText(this, R.string.home_update_title, Toast.LENGTH_SHORT).show()
-                        }
-                        UpdateChecker.Outcome.UpToDate ->
-                            Toast.makeText(this, R.string.update_up_to_date, Toast.LENGTH_SHORT).show()
-                        UpdateChecker.Outcome.Failed ->
-                            Toast.makeText(this, R.string.update_check_failed, Toast.LENGTH_SHORT).show()
-                    }
-                }
+                homeModel.checkForUpdateNow()
                 true
             }
             R.id.action_stop -> {
