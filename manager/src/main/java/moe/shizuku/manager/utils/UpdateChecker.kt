@@ -85,12 +85,14 @@ object UpdateChecker {
     /** Asks GitHub for the latest release and keeps its version. Returns whether it answered. */
     private fun fetchAndKeepLocked(now: Long): Boolean {
         lastCheckElapsed = SystemClock.elapsedRealtime()
-        val latest = runCatching { fetchLatest() }
+        val answer = runCatching { fetchLatest() }
             .onFailure { LOGGER.w("update check: ${it.message}") }
             .getOrNull() ?: return false
         ShizukuSettings.getPreferences().edit {
             putLong(KEY_CHECKED_AT, now)
-            putString(KEY_VERSION, latest.version)
+            // An answer with no release of this fork's naming is no newer one: what was kept from
+            // an earlier check is not shown again on its word.
+            if (answer.release != null) putString(KEY_VERSION, answer.release.version) else remove(KEY_VERSION)
             remove(KEY_URL)
         }
         return true
@@ -103,7 +105,11 @@ object UpdateChecker {
         return if (isNewer(version, BuildConfig.VERSION_NAME)) Release(version.removePrefix("v")) else null
     }
 
-    private fun fetchLatest(): Release? {
+    /** What GitHub answered: its latest release, or null when it has none of this fork's naming. */
+    private class Answer(val release: Release?)
+
+    /** Null when GitHub did not answer. */
+    private fun fetchLatest(): Answer? {
         val connection = URL(API).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = TIMEOUT_MS
@@ -128,9 +134,9 @@ object UpdateChecker {
                 buffer.toString("UTF-8")
             }
             val json = JSONObject(body)
-            if (json.optBoolean("draft") || json.optBoolean("prerelease")) return null
-            val tag = json.optString("tag_name").takeIf { VERSION.matches(it) } ?: return null
-            return Release(tag.removePrefix("v"))
+            if (json.optBoolean("draft") || json.optBoolean("prerelease")) return Answer(null)
+            val tag = json.optString("tag_name").takeIf { VERSION.matches(it) } ?: return Answer(null)
+            return Answer(Release(tag.removePrefix("v")))
         } finally {
             connection.disconnect()
         }
