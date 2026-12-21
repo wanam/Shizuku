@@ -167,4 +167,5 @@ A %1$s segítségével bármely terminálalkalmazásban csatlakozhat a Shizuku �
     <string name="action_check_update">Frissítések keresése</string>
     <string name="update_up_to_date">A Shizuku naprakész</string>
     <string name="update_check_failed">Nem sikerült frissítéseket keresni</string>
+    <string name="home_status_service_unverified">A Shizuku nem tudta megerősíteni, hogy ez az általa indított szolgáltatás. Ha nem Ön indította el, állítsa le, és indítsa el újra innen.</string>
 </resources>

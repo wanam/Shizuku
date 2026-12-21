@@ -147,4 +147,5 @@
     <string name="action_check_update">Kiểm tra bản cập nhật</string>
     <string name="update_up_to_date">Shizuku đã là bản mới nhất</string>
     <string name="update_check_failed">Không thể kiểm tra bản cập nhật</string>
+    <string name="home_status_service_unverified">Shizuku không thể xác nhận đây là dịch vụ mà nó đã khởi động. Nếu bạn không tự khởi động, hãy dừng dịch vụ rồi khởi động lại từ đây.</string>
 </resources>

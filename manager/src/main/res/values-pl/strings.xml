@@ -156,4 +156,5 @@
     <string name="action_check_update">Sprawdź aktualizacje</string>
     <string name="update_up_to_date">Shizuku jest aktualne</string>
     <string name="update_check_failed">Nie udało się sprawdzić aktualizacji</string>
+    <string name="home_status_service_unverified">Shizuku nie może potwierdzić, że to usługa, którą uruchomiło. Jeśli nie uruchomiono jej samodzielnie, zatrzymaj ją i uruchom ponownie stąd.</string>
 </resources>

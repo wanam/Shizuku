@@ -22,4 +22,5 @@
     <string name="action_check_update">Pārbaudīt atjauninājumus</string>
     <string name="update_up_to_date">Shizuku ir atjaunināts</string>
     <string name="update_check_failed">Neizdevās pārbaudīt atjauninājumus</string>
+    <string name="home_status_service_unverified">Shizuku nevarēja apstiprināt, ka šis ir tā palaistais pakalpojums. Ja to nepalaidāt jūs, apturiet to un palaidiet vēlreiz no šejienes.</string>
 </resources>

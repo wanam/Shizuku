@@ -22,4 +22,5 @@
     <string name="action_check_update">ଅପଡେଟ୍ ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="update_up_to_date">Shizuku ଅପ୍-ଟୁ-ଡେଟ୍ ଅଛି</string>
     <string name="update_check_failed">ଅପଡେଟ୍ ଯାଞ୍ଚ କରାଯାଇପାରିଲା ନାହିଁ</string>
+    <string name="home_status_service_unverified">ଏହା Shizuku ଆରମ୍ଭ କରିଥିବା ସେବା ବୋଲି ନିଶ୍ଚିତ କରାଯାଇପାରିଲା ନାହିଁ। ଯଦି ଆପଣ ନିଜେ ଏହାକୁ ଆରମ୍ଭ କରିନାହାଁନ୍ତି, ଏହାକୁ ବନ୍ଦ କରନ୍ତୁ ଏବଂ ଏଠାରୁ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।</string>
 </resources>

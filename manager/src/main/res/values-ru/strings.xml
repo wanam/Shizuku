@@ -156,4 +156,5 @@
     <string name="action_check_update">Проверить обновления</string>
     <string name="update_up_to_date">Shizuku обновлён</string>
     <string name="update_check_failed">Не удалось проверить обновления</string>
+    <string name="home_status_service_unverified">Shizuku не удалось подтвердить, что это запущенная им служба. Если вы не запускали её сами, остановите её и запустите снова отсюда.</string>
 </resources>

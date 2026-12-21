@@ -25,4 +25,5 @@
     <string name="action_check_update">Otsi värskendusi</string>
     <string name="update_up_to_date">Shizuku on ajakohane</string>
     <string name="update_check_failed">Värskendusi ei õnnestunud otsida</string>
+    <string name="home_status_service_unverified">Shizuku ei saanud kinnitada, et see on tema käivitatud teenus. Kui te seda ise ei käivitanud, peatage see ja käivitage siit uuesti.</string>
 </resources>

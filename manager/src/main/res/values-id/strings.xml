@@ -153,4 +153,5 @@
     <string name="action_check_update">Periksa pembaruan</string>
     <string name="update_up_to_date">Shizuku sudah versi terbaru</string>
     <string name="update_check_failed">Tidak dapat memeriksa pembaruan</string>
+    <string name="home_status_service_unverified">Shizuku tidak dapat memastikan bahwa ini adalah layanan yang dimulainya. Jika Anda tidak memulainya sendiri, hentikan lalu mulai lagi dari sini.</string>
 </resources>

@@ -42,4 +42,5 @@
     <string name="action_check_update">Kontroli ĝisdatigojn</string>
     <string name="update_up_to_date">Shizuku estas ĝisdata</string>
     <string name="update_check_failed">Ne eblis kontroli ĝisdatigojn</string>
+    <string name="home_status_service_unverified">Shizuku ne povis konfirmi, ke ĉi tiu estas la servo, kiun ĝi lanĉis. Se vi ne lanĉis ĝin mem, haltigu ĝin kaj relanĉu ĝin de ĉi tie.</string>
 </resources>

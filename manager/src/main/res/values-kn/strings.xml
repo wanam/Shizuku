@@ -22,4 +22,5 @@
     <string name="action_check_update">ಅಪ್‌ಡೇಟ್‌ಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ</string>
     <string name="update_up_to_date">Shizuku ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ</string>
     <string name="update_check_failed">ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ</string>
+    <string name="home_status_service_unverified">ಇದು Shizuku ಪ್ರಾರಂಭಿಸಿದ ಸೇವೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಲು ಅದಕ್ಕೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವೇ ಅದನ್ನು ಪ್ರಾರಂಭಿಸಿಲ್ಲದಿದ್ದರೆ, ಅದನ್ನು ನಿಲ್ಲಿಸಿ ಇಲ್ಲಿಂದ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ.</string>
 </resources>

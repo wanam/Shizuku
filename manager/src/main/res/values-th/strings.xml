@@ -153,4 +153,5 @@
     <string name="action_check_update">ตรวจหาอัปเดต</string>
     <string name="update_up_to_date">Shizuku เป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="update_check_failed">ตรวจหาอัปเดตไม่ได้</string>
+    <string name="home_status_service_unverified">Shizuku ไม่สามารถยืนยันได้ว่านี่คือบริการที่ตนเริ่มไว้ หากคุณไม่ได้เริ่มเอง ให้หยุดแล้วเริ่มใหม่จากที่นี่</string>
 </resources>

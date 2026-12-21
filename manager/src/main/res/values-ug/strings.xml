@@ -22,4 +22,5 @@
     <string name="action_check_update">يېڭىلانمىنى تەكشۈرۈش</string>
     <string name="update_up_to_date">Shizuku ئەڭ يېڭى نەشرى</string>
     <string name="update_check_failed">يېڭىلانمىنى تەكشۈرگىلى بولمىدى</string>
+    <string name="home_status_service_unverified">Shizuku بۇنىڭ ئۆزى قوزغاتقان مۇلازىمەت ئىكەنلىكىنى جەزملەشتۈرەلمىدى. ئەگەر ئۇنى ئۆزىڭىز قوزغاتمىغان بولسىڭىز، توختىتىپ بۇ يەردىن قايتا قوزغىتىڭ.</string>
 </resources>

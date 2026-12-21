@@ -41,4 +41,5 @@
     <string name="action_check_update">Έλεγχος για ενημερώσεις</string>
     <string name="update_up_to_date">Το Shizuku είναι ενημερωμένο</string>
     <string name="update_check_failed">Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</string>
+    <string name="home_status_service_unverified">Το Shizuku δεν μπόρεσε να επιβεβαιώσει ότι αυτή είναι η υπηρεσία που ξεκίνησε. Αν δεν την ξεκινήσατε εσείς, διακόψτε την και ξεκινήστε την ξανά από εδώ.</string>
 </resources>

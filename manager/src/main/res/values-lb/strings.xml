@@ -22,4 +22,5 @@
     <string name="action_check_update">No Updates sichen</string>
     <string name="update_up_to_date">Shizuku ass um neiste Stand</string>
     <string name="update_check_failed">Et konnt net no Updates gesicht ginn</string>
+    <string name="home_status_service_unverified">Shizuku konnt net bestätegen, datt dëst de Service ass, deen et gestart huet. Wann Dir en net selwer gestart hutt, stoppt en a start en nei vun hei aus.</string>
 </resources>

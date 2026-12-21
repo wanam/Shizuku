@@ -156,4 +156,5 @@
     <string name="action_check_update">Güncellemeleri denetle</string>
     <string name="update_up_to_date">Shizuku güncel</string>
     <string name="update_check_failed">Güncellemeler denetlenemedi</string>
+    <string name="home_status_service_unverified">Shizuku, bunun kendi başlattığı hizmet olduğunu doğrulayamadı. Kendiniz başlatmadıysanız durdurun ve buradan yeniden başlatın.</string>
 </resources>

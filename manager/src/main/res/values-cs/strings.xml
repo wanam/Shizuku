@@ -153,4 +153,5 @@
     <string name="action_check_update">Zkontrolovat aktualizace</string>
     <string name="update_up_to_date">Shizuku je aktuální</string>
     <string name="update_check_failed">Aktualizace se nepodařilo zkontrolovat</string>
+    <string name="home_status_service_unverified">Shizuku nemohlo ověřit, že jde o službu, kterou spustilo. Pokud jste ji nespustili sami, zastavte ji a spusťte ji znovu odtud.</string>
 </resources>

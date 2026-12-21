@@ -22,4 +22,5 @@
     <string name="action_check_update">Skontrolovať aktualizácie</string>
     <string name="update_up_to_date">Shizuku je aktuálne</string>
     <string name="update_check_failed">Aktualizácie sa nepodarilo skontrolovať</string>
+    <string name="home_status_service_unverified">Shizuku nemohlo overiť, že ide o službu, ktorú spustilo. Ak ste ju nespustili sami, zastavte ju a spustite ju znova odtiaľto.</string>
 </resources>

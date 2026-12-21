@@ -30,4 +30,5 @@
     <string name="action_check_update">புதுப்பிப்புகளைச் சரிபார்</string>
     <string name="update_up_to_date">Shizuku புதுப்பித்த நிலையில் உள்ளது</string>
     <string name="update_check_failed">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை</string>
+    <string name="home_status_service_unverified">இது Shizuku தொடங்கிய சேவைதானா என்பதை உறுதிப்படுத்த முடியவில்லை. நீங்களே இதைத் தொடங்கவில்லை என்றால், இதை நிறுத்தி இங்கிருந்து மீண்டும் தொடங்கவும்.</string>
 </resources>

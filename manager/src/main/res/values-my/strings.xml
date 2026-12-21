@@ -22,4 +22,5 @@
     <string name="action_check_update">အပ်ဒိတ်များ စစ်ဆေးရန်</string>
     <string name="update_up_to_date">Shizuku သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်</string>
     <string name="update_check_failed">အပ်ဒိတ်များ စစ်ဆေး၍ မရပါ</string>
+    <string name="home_status_service_unverified">ဤသည်မှာ Shizuku စတင်ခဲ့သော ဝန်ဆောင်မှုဖြစ်ကြောင်း အတည်မပြုနိုင်ပါ။ သင်ကိုယ်တိုင် မစတင်ခဲ့ပါက ရပ်ပြီး ဤနေရာမှ ပြန်စတင်ပါ။</string>
 </resources>

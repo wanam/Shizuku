@@ -72,4 +72,5 @@
     <string name="action_check_update">Preveri posodobitve</string>
     <string name="update_up_to_date">Shizuku je posodobljen</string>
     <string name="update_check_failed">Posodobitev ni bilo mogoče preveriti</string>
+    <string name="home_status_service_unverified">Shizuku ni mogel potrditi, da je to storitev, ki jo je zagnal. Če je niste zagnali sami, jo ustavite in jo znova zaženite od tukaj.</string>
 </resources>

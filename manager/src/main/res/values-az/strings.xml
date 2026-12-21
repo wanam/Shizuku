@@ -146,4 +146,5 @@
     <string name="action_check_update">Yeniləmələri yoxla</string>
     <string name="update_up_to_date">Shizuku ən son versiyadadır</string>
     <string name="update_check_failed">Yeniləmələri yoxlamaq mümkün olmadı</string>
+    <string name="home_status_service_unverified">Shizuku bunun özünün başlatdığı xidmət olduğunu təsdiqləyə bilmədi. Onu özünüz başlatmamısınızsa, dayandırın və buradan yenidən başladın.</string>
 </resources>

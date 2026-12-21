@@ -148,4 +148,5 @@
     <string name="action_check_update">Rechercher des mises à jour</string>
     <string name="update_up_to_date">Shizuku est à jour</string>
     <string name="update_check_failed">Impossible de rechercher des mises à jour</string>
+    <string name="home_status_service_unverified">Shizuku n\'a pas pu confirmer qu\'il s\'agit du service qu\'il a démarré. Si vous ne l\'avez pas démarré vous-même, arrêtez-le et redémarrez-le d\'ici.</string>
 </resources>

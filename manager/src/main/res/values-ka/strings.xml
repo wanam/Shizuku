@@ -31,4 +31,5 @@
     <string name="action_check_update">განახლებების შემოწმება</string>
     <string name="update_up_to_date">Shizuku განახლებულია</string>
     <string name="update_check_failed">განახლებების შემოწმება ვერ მოხერხდა</string>
+    <string name="home_status_service_unverified">Shizuku-მ ვერ დაადასტურა, რომ ეს მის მიერ გაშვებული სერვისია. თუ ის თქვენ არ გაგიშვიათ, შეაჩერეთ და აქედან ხელახლა გაუშვით.</string>
 </resources>

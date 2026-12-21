@@ -22,4 +22,5 @@
     <string name="action_check_update">Søg efter opdateringer</string>
     <string name="update_up_to_date">Shizuku er opdateret</string>
     <string name="update_check_failed">Kunne ikke søge efter opdateringer</string>
+    <string name="home_status_service_unverified">Shizuku kunne ikke bekræfte, at dette er den tjeneste, den startede. Hvis du ikke selv startede den, skal du stoppe den og starte den igen herfra.</string>
 </resources>

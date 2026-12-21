@@ -22,4 +22,5 @@
     <string name="action_check_update">Seke for newe versiouns</string>
     <string name="update_up_to_date">Shizuku is newe</string>
     <string name="update_check_failed">Coude nat seke for newe versiouns</string>
+    <string name="home_status_service_unverified">Shizuku coude nat conferme that this is the servyse it bigan. If ye bigan it nat yourself, stoppe it and biginne it ayein from here.</string>
 </resources>

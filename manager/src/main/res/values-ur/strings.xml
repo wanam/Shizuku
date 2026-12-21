@@ -22,4 +22,5 @@
     <string name="action_check_update">اپ ڈیٹس چیک کریں</string>
     <string name="update_up_to_date">Shizuku تازہ ترین ہے</string>
     <string name="update_check_failed">اپ ڈیٹس چیک نہیں ہو سکیں</string>
+    <string name="home_status_service_unverified">Shizuku تصدیق نہیں کر سکا کہ یہ وہی سروس ہے جو اس نے شروع کی تھی۔ اگر آپ نے اسے خود شروع نہیں کیا تو اسے روکیں اور یہاں سے دوبارہ شروع کریں۔</string>
 </resources>

@@ -22,4 +22,5 @@
     <string name="action_check_update">Жаңартуларды тексеру</string>
     <string name="update_up_to_date">Shizuku жаңартылған</string>
     <string name="update_check_failed">Жаңартуларды тексеру мүмкін болмады</string>
+    <string name="home_status_service_unverified">Shizuku бұл өзі іске қосқан қызмет екенін растай алмады. Оны өзіңіз іске қоспасаңыз, тоқтатып, осы жерден қайта іске қосыңыз.</string>
 </resources>

@@ -6,7 +6,10 @@
 #include <ctime>
 #include <cstring>
 #include <libgen.h>
+#include <sys/prctl.h>
+#include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/time.h>
 #include <sys/system_properties.h>
 #include <cerrno>
 #include <csignal>
@@ -93,7 +96,7 @@ static void close_fds_from(int low) {
 #endif
 
 /**
- * The token of this start, from the manager, handed to the server through a pipe: the server
+ * The token of this start, from the manager, handed to the server through a socket: the server
  * answers the manager's challenges with it, which is how the manager tells the server it started
  * from anything else of the server's uid. Never in argv or the environment, which processes of
  * the same uid can read.
@@ -128,26 +131,53 @@ static void read_token() {
     g_token[64] = '\0';
 }
 
-/** In the server's child: the token on a pipe at [TOKEN_FD]. False when there is none. */
-static bool pass_token() {
+/** How long the server and this process wait for each other over the token. */
+#define TOKEN_TIMEOUT_S 15
+
+/**
+ * The two ends the token goes through, or false when there is none to give.
+ *
+ * A socket and not a pipe: a pipe can be opened again through /proc/<pid>/fd by any process of the
+ * same uid, for as long as the server's process can be looked into, which is until its own code
+ * runs. The token is not even in the socket by then: [give_token] writes it once the server asks,
+ * and it asks after closing itself to the others.
+ */
+static bool open_token_socket(int fds[2]) {
     if (g_token[0] == '\0') return false;
-    int fds[2];
-    if (pipe(fds) != 0) return false;
-    if (write(fds[1], g_token, 64) != 64) {
-        close(fds[0]);
-        close(fds[1]);
+    if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, fds) != 0) {
+        printf("warn: can't create a socket for the start token\n");
         return false;
     }
-    close(fds[1]);
-    if (fds[0] != TOKEN_FD) {
-        if (dup2(fds[0], TOKEN_FD) < 0) {
-            close(fds[0]);
-            return false;
-        }
-        close(fds[0]);
+    struct timeval timeout{TOKEN_TIMEOUT_S, 0};
+    for (int i = 0; i < 2; i++) {
+        setsockopt(fds[i], SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
+        setsockopt(fds[i], SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+    }
+    return true;
+}
+
+/** Waits for the server to ask for the token, a byte on [fd], and gives it. */
+static void give_token(int fd) {
+    char ask;
+    ssize_t n;
+    do {
+        n = read(fd, &ask, 1);
+    } while (n < 0 && errno == EINTR);
+    if (n == 1) {
+        n = send(fd, g_token, 64, MSG_NOSIGNAL);
+        if (n != 64) printf("warn: can't give the server its start token\n");
+    } else {
+        printf("warn: the server did not ask for its start token\n");
     }
     memset(g_token, 0, sizeof(g_token));
-    return true;
+    close(fd);
+}
+
+/** In the server's child: its end of the socket, [fd], as [TOKEN_FD], left open over the exec. */
+static bool pass_token_socket(int fd) {
+    memset(g_token, 0, sizeof(g_token));
+    if (fd != TOKEN_FD) return dup2(fd, TOKEN_FD) >= 0;
+    return fcntl(fd, F_SETFD, 0) == 0;
 }
 
 /**
@@ -262,6 +292,8 @@ if (arg && *((char **) v_current) == nullptr) { \
 }
 
 static void start_server(const char *path, const char *main_class, const char *process_name) {
+    int token_fds[2]{-1, -1};
+    bool token = open_token_socket(token_fds);
     pid_t pid = fork();
     switch (pid) {
         case -1: {
@@ -283,11 +315,17 @@ static void start_server(const char *path, const char *main_class, const char *p
             }
             // Whatever the shell that ran the starter had open, a rish session's among them,
             // is not the server's.
-            close_fds_from(STDERR_FILENO + 1);
-            run_server(path, main_class, process_name, pass_token());
+            if (token) token = pass_token_socket(token_fds[1]);
+            close_fds_from(token ? TOKEN_FD + 1 : STDERR_FILENO + 1);
+            run_server(path, main_class, process_name, token);
         }
         default: {
             printf("info: shizuku_server pid is %d\n", pid);
+            fflush(stdout);
+            if (token) {
+                close(token_fds[1]);
+                give_token(token_fds[0]);
+            }
             printf("info: shizuku_starter exit with 0\n");
             exit(EXIT_SUCCESS);
         }
@@ -460,6 +498,8 @@ int main(int argc, char *argv[]) {
         }
     }
     if (token_on_stdin) {
+        // Before the token is in this memory: other processes of the same uid could read it there.
+        prctl(PR_SET_DUMPABLE, 0, 0, 0, 0);
         read_token();
     }
 

@@ -22,4 +22,5 @@
     <string name="action_check_update">پشکنینی نوێکردنەوە</string>
     <string name="update_up_to_date">Shizuku نوێیە</string>
     <string name="update_check_failed">نەتوانرا نوێکردنەوە بپشکنرێت</string>
+    <string name="home_status_service_unverified">Shizuku نەیتوانی پشتڕاستی بکاتەوە کە ئەمە ئەو خزمەتگوزارییەیە کە خۆی دەستی پێکردووە. ئەگەر خۆت دەستت پێنەکردووە، بیوەستێنە و لێرەوە دووبارە دەستی پێبکەرەوە.</string>
 </resources>

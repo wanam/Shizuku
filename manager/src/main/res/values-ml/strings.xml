@@ -22,4 +22,5 @@
     <string name="action_check_update">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുക</string>
     <string name="update_up_to_date">Shizuku പുതിയ പതിപ്പിലാണ്</string>
     <string name="update_check_failed">അപ്‌ഡേറ്റുകൾ പരിശോധിക്കാനായില്ല</string>
+    <string name="home_status_service_unverified">ഇത് Shizuku ആരംഭിച്ച സേവനമാണെന്ന് സ്ഥിരീകരിക്കാനായില്ല. നിങ്ങൾ സ്വയം ആരംഭിച്ചതല്ലെങ്കിൽ, ഇത് നിർത്തി ഇവിടെ നിന്ന് വീണ്ടും ആരംഭിക്കുക.</string>
 </resources>

@@ -42,4 +42,5 @@
     <string name="action_check_update">Cerca actualitzacions</string>
     <string name="update_up_to_date">Shizuku està actualitzat</string>
     <string name="update_check_failed">No s\'han pogut cercar actualitzacions</string>
+    <string name="home_status_service_unverified">Shizuku no ha pogut confirmar que aquest sigui el servei que va iniciar. Si no l\'heu iniciat vós, atureu-lo i torneu-lo a iniciar des d\'aquí.</string>
 </resources>

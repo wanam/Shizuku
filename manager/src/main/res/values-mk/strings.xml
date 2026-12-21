@@ -22,4 +22,5 @@
     <string name="action_check_update">Провери за ажурирања</string>
     <string name="update_up_to_date">Shizuku е ажуриран</string>
     <string name="update_check_failed">Не можеше да се провери за ажурирања</string>
+    <string name="home_status_service_unverified">Shizuku не можеше да потврди дека ова е услугата што ја стартувал. Ако не сте ја стартувале вие, запрете ја и стартувајте ја повторно одовде.</string>
 </resources>

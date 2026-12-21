@@ -27,4 +27,5 @@
     <string name="action_check_update">Semak kemas kini</string>
     <string name="update_up_to_date">Shizuku sudah dikemas kini</string>
     <string name="update_check_failed">Tidak dapat menyemak kemas kini</string>
+    <string name="home_status_service_unverified">Shizuku tidak dapat mengesahkan bahawa ini ialah perkhidmatan yang dimulakannya. Jika anda tidak memulakannya sendiri, hentikannya dan mulakan semula dari sini.</string>
 </resources>

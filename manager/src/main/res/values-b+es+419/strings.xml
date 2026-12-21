@@ -131,4 +131,5 @@
     <string name="action_check_update">Buscar actualizaciones</string>
     <string name="update_up_to_date">Shizuku está actualizado</string>
     <string name="update_check_failed">No se pudieron buscar actualizaciones</string>
+    <string name="home_status_service_unverified">Shizuku no pudo confirmar que este sea el servicio que inició. Si no lo iniciaste tú, detenlo y vuelve a iniciarlo desde aquí.</string>
 </resources>
