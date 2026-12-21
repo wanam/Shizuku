@@ -31,7 +31,7 @@
  * a child of such may call nothing that allocates. Descriptors the parent opened without
  * O_CLOEXEC, which are other clients' pipes among others, are otherwise left open in it.
  */
-static void close_fds_from(int low) {
+static void close_fds_from(int low, int keep = -1) {
     struct linux_dirent64_ {
         unsigned long long d_ino;
         long long d_off;
@@ -42,7 +42,7 @@ static void close_fds_from(int low) {
     int dir = open("/proc/self/fd", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
     if (dir < 0) {
         // No /proc: as far as the usual limit goes.
-        for (int fd = low; fd < 1024; fd++) close(fd);
+        for (int fd = low; fd < 1024; fd++) if (fd != keep) close(fd);
         return;
     }
     alignas(8) char buf[4096];
@@ -61,7 +61,7 @@ static void close_fds_from(int low) {
                 }
                 fd = fd * 10 + (*p - '0');
             }
-            if (number && fd >= low && fd != dir) close(fd);
+            if (number && fd >= low && fd != dir && fd != keep) close(fd);
         }
     }
     close(dir);
@@ -102,7 +102,6 @@ static void close_fds_from(int low) {
  * the same uid can read.
  */
 static char g_token[65]{0};
-#define TOKEN_FD 3
 
 /** Reads the token, 64 hex digits and a newline, from stdin, waiting at most 5 seconds. */
 static void read_token() {
@@ -173,11 +172,15 @@ static void give_token(int fd) {
     close(fd);
 }
 
-/** In the server's child: its end of the socket, [fd], as [TOKEN_FD], left open over the exec. */
-static bool pass_token_socket(int fd) {
+/**
+ * In the server's child: its end of the socket, [fd], left open over the exec. Returns it, or -1.
+ *
+ * It keeps its number. Moved to a fixed one it can take the place of a descriptor a library here
+ * still writes to: liblog's, whose next line then went to the starter as the server's request.
+ */
+static int pass_token_socket(int fd) {
     memset(g_token, 0, sizeof(g_token));
-    if (fd != TOKEN_FD) return dup2(fd, TOKEN_FD) >= 0;
-    return fcntl(fd, F_SETFD, 0) == 0;
+    return fcntl(fd, F_SETFD, 0) == 0 ? fd : -1;
 }
 
 /**
@@ -201,7 +204,7 @@ static int get_proc_uid(pid_t pid) {
     return uid;
 }
 
-static void run_server(const char *dex_path, const char *main_class, const char *process_name, bool token) {
+static void run_server(const char *dex_path, const char *main_class, const char *process_name, int token_fd) {
     // Started from a process the server ran for an app, this one carries that app's mark (see
     // ProcessTree.OWNER_ENV). The server must not inherit it.
     unsetenv("SHIZUKU_CLIENT_UID");
@@ -279,8 +282,8 @@ if (arg && *((char **) v_current) == nullptr) { \
     ARG_PUSH_FMT(argv, "--nice-name=%s", process_name)
     ARG_PUSH(argv, main_class)
     ARG_PUSH_DEBUG_ONLY(argv, "--debug")
-    if (token) {
-        ARG_PUSH_FMT(argv, "--token-fd=%d", TOKEN_FD)
+    if (token_fd >= 0) {
+        ARG_PUSH_FMT(argv, "--token-fd=%d", token_fd)
     }
     ARG_END(argv)
 
@@ -315,9 +318,9 @@ static void start_server(const char *path, const char *main_class, const char *p
             }
             // Whatever the shell that ran the starter had open, a rish session's among them,
             // is not the server's.
-            if (token) token = pass_token_socket(token_fds[1]);
-            close_fds_from(token ? TOKEN_FD + 1 : STDERR_FILENO + 1);
-            run_server(path, main_class, process_name, token);
+            int token_fd = token ? pass_token_socket(token_fds[1]) : -1;
+            close_fds_from(STDERR_FILENO + 1, token_fd);
+            run_server(path, main_class, process_name, token_fd);
         }
         default: {
             printf("info: shizuku_server pid is %d\n", pid);
