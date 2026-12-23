@@ -65,13 +65,19 @@ class AdbPairingService : Service() {
 
     private val observer = Observer<Int> { port ->
         Log.i(tag, "Pairing service port: $port")
-        if (port <= 0) return@Observer
-
         // Called on the discovery's own threads, several at once on recent versions: the
         // notification and the actions it builds once are made on the main thread only.
         handler.post {
             // Stopped since: the notification says so, and keeps its retry.
             if (stopped) return@post
+            if (port <= 0) {
+                // The pairing dialog was closed, and its port is gone: a code sent to it could
+                // only fail. Left alone during a pairing, which closes the dialog when it works.
+                if (pairing?.isActive != true) {
+                    getSystemService(NotificationManager::class.java).notify(notificationId, searchingNotification)
+                }
+                return@post
+            }
             // Since the service could be killed before user finishing input,
             // we need to put the port into Intent
             val notification = createInputNotification(port)
