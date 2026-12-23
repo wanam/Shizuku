@@ -1,5 +1,6 @@
 package moe.shizuku.manager.starter
 
+import android.app.Dialog
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
@@ -8,7 +9,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.topjohnwu.superuser.CallbackList
-import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.CompletableDeferred
@@ -29,6 +29,7 @@ import rikka.lifecycle.viewModels
 import rikka.shizuku.Shizuku
 import moe.shizuku.manager.starter.WirelessAdbStarter.isKeyRejected
 import java.net.ConnectException
+import java.util.concurrent.Executor
 
 private class NotRootedException : Exception()
 
@@ -43,6 +44,18 @@ class StarterActivity : AppBarActivity() {
             intent.getBooleanExtra(EXTRA_REQUIRE_TLS, true),
             intent.getBooleanExtra(EXTRA_DISCOVERED, false)
         )
+    }
+
+    private var errorDialog: Dialog? = null
+
+    override fun onDestroy() {
+        // Not dismissed by the user: shown again if the screen comes back.
+        errorDialog?.let {
+            it.setOnDismissListener(null)
+            it.dismiss()
+        }
+        errorDialog = null
+        super.onDestroy()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -84,10 +97,13 @@ class StarterActivity : AppBarActivity() {
                     }
                 }
 
-                if (message != 0) {
-                    MaterialAlertDialogBuilder(this)
+                // Once: a screen made again, for a rotation, is given the same result again.
+                val error = it.error
+                if (message != 0 && error !== viewModel.dismissedError) {
+                    errorDialog = MaterialAlertDialogBuilder(this)
                         .setMessage(message)
                         .setPositiveButton(android.R.string.ok, null)
+                        .setOnDismissListener { viewModel.dismissedError = error }
                         .show()
                 }
             }
@@ -125,6 +141,9 @@ private class ViewModel(
 ) : androidx.lifecycle.ViewModel() {
 
     private val appContext = context.applicationContext
+
+    /** The error whose dialog the user has closed. Main thread only. */
+    var dismissedError: Throwable? = null
 
     /** Completed when the new server's binder has come. */
     private val startedSignal = CompletableDeferred<Unit>()
@@ -214,28 +233,26 @@ private class ViewModel(
         postResult()
 
         GlobalScope.launch(Dispatchers.IO) {
-            val underWay = ServerWatchdog.startUnderWay()
-            if (!Shell.getShell().isRoot) {
-                Shell.getCachedShell()?.close()
-                synchronized(sb) { sb.append('\n').append("Can't open root shell, try again...").append('\n') }
-
-                postResult()
-                if (!Shell.getShell().isRoot) {
+            ServerWatchdog.startUnderWay().use {
+                // Added as they come, on the thread that reads them: the end of the run is then
+                // also the end of its output.
+                val lines = object : CallbackList<String?>(Executor { it.run() }) {
+                    override fun onAddElement(s: String?) {
+                        synchronized(sb) { sb.append(s).append('\n') }
+                        postResult()
+                    }
+                }
+                val command = { StartToken.rootCommand(appContext) }
+                var code = RootShell.run(lines, command)
+                if (code == null) {
+                    synchronized(sb) { sb.append('\n').append("Can't open root shell, try again...").append('\n') }
+                    postResult()
+                    code = RootShell.run(lines, command)
+                }
+                if (code == null) {
                     synchronized(sb) { sb.append('\n').append("Still not :(").append('\n') }
                     postResult(NotRootedException())
-                    underWay.close()
-                    return@launch
-                }
-            }
-
-            Shell.cmd(StartToken.rootCommand(appContext)).to(object : CallbackList<String?>() {
-                override fun onAddElement(s: String?) {
-                    synchronized(sb) { sb.append(s).append('\n') }
-                    postResult()
-                }
-            }).submit {
-                underWay.close()
-                if (it.code != 0) {
+                } else if (code != 0) {
                     synchronized(sb) { sb.append('\n').append("Send this to developer may help solve the problem.") }
                     postResult()
                 }

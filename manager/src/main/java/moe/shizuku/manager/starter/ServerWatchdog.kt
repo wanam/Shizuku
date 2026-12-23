@@ -10,7 +10,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
-import com.topjohnwu.superuser.Shell
 import java.io.Closeable
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
@@ -209,13 +208,7 @@ class ServerWatchdog : BroadcastReceiver() {
                     // On its own job: su can wait on a prompt, and a blocking call cannot be cut
                     // short. This broadcast stops waiting at the budget; the restart goes on.
                     val restart = scope.async {
-                        if (Shell.getShell().isRoot) {
-                            Shell.cmd(StartToken.rootCommand(context)).exec()
-                            true
-                        } else {
-                            Shell.getCachedShell()?.close()
-                            false
-                        }
+                        RootShell.run { StartToken.rootCommand(context) } != null
                     }
                     val result = withTimeoutOrNull(RESTART_BUDGET_MS) { restart.await() }
                     Log.w(TAG, when (result) {
