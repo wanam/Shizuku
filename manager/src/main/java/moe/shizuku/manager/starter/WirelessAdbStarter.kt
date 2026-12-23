@@ -99,11 +99,15 @@ object WirelessAdbStarter {
             return Result.Failed(context.getString(R.string.notification_boot_start_failed_wifi))
         }
 
+        // Some Android 17 builds let only system apps write it. It may be on already, so the port is
+        // looked for all the same.
+        var refused = false
         if (turnOn) {
             try {
                 Settings.Global.putInt(context.contentResolver, ADB_WIFI_ENABLED, 1)
             } catch (e: SecurityException) {
-                return Result.Failed(context.getString(R.string.notification_boot_start_failed_permission), final = true)
+                Log.w(TAG, "Not allowed to turn on wireless debugging", e)
+                refused = true
             }
         }
 
@@ -155,8 +159,11 @@ object WirelessAdbStarter {
         }
         if (tried.isEmpty()) {
             return Result.Failed(
-                if (turnOn) context.getString(R.string.notification_boot_start_failed_no_port)
-                else "wireless debugging is off"
+                when {
+                    refused -> context.getString(R.string.notification_boot_start_failed_refused)
+                    turnOn -> context.getString(R.string.notification_boot_start_failed_no_port)
+                    else -> "wireless debugging is off"
+                }
             )
         }
         if (lastError != null && keyRejections > 0) {

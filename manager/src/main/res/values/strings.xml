@@ -136,6 +136,7 @@ With %1$s, in any terminal app, you can connect to and interact with the shell r
     <string name="notification_boot_start_failed_title">Shizuku could not start on boot</string>
     <string name="notification_boot_start_failed_wifi">No Wi-Fi network was available. Start Shizuku from the app once connected.</string>
     <string name="notification_boot_start_failed_permission">Shizuku is not allowed to turn on wireless debugging. Start it once through wireless debugging from the app.</string>
+    <string name="notification_boot_start_failed_refused">Android does not let Shizuku turn on wireless debugging here. Turn it on in Developer options, then start Shizuku from the app.</string>
     <string name="notification_boot_start_failed_key">Wireless debugging did not accept Shizuku\'s key. Pair again from the app.</string>
     <string name="notification_boot_start_failed_no_port">Wireless debugging did not come up. Check that Developer options are on.</string>
     <string name="notification_boot_start_failed_no_binder">The server was started but did not answer.</string>
