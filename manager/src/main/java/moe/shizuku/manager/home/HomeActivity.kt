@@ -176,19 +176,24 @@ abstract class HomeActivity : AppBarActivity() {
                 true
             }
             R.id.action_stop -> {
-                if (!Shizuku.pingBinder()) {
+                // Not asked with a ping: a server that does not answer is one to stop too.
+                if (Shizuku.getBinder() == null) {
                     return true
                 }
                 MaterialAlertDialogBuilder(this)
                     .setMessage(R.string.dialog_stop_message)
                     .setPositiveButton(android.R.string.ok) { _: DialogInterface?, _: Int ->
-                        try {
-                            // A stop the user asked for is not one to undo.
-                            ServerWatchdog.onStoppedByUser(this)
-                            StartToken.forget()
-                            Shizuku.exit()
-                        } catch (e: Throwable) {
-                        }
+                        val app = applicationContext
+                        // Off the main thread: the server may not answer.
+                        Thread({
+                            try {
+                                // A stop the user asked for is not one to undo.
+                                ServerWatchdog.onStoppedByUser(app)
+                                StartToken.forget()
+                                Shizuku.exit()
+                            } catch (e: Throwable) {
+                            }
+                        }, "stop-server").start()
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()

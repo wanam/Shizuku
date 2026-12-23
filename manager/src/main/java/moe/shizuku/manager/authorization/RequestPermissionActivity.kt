@@ -41,6 +41,9 @@ class RequestPermissionActivity : AppActivity() {
          * the user was making on it.
          */
         private const val INPUT_DELAY_MS = 600L
+
+        /** How long what the dialog shows may take to look up. Nothing is on the screen until then. */
+        private const val LOOKUP_TIMEOUT_MS = 10_000L
     }
 
     private var dialog: Dialog? = null
@@ -53,6 +56,7 @@ class RequestPermissionActivity : AppActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var binderListener: Shizuku.OnBinderReceivedListener? = null
     private var binderTimeout: Runnable? = null
+    private var lookupTimeout: Runnable? = null
 
     /** Uptime from which the dialog's buttons take a tap; never while it has no focus. */
     private var acceptInputAt = Long.MAX_VALUE
@@ -65,25 +69,19 @@ class RequestPermissionActivity : AppActivity() {
         data.putBoolean(REQUEST_PERMISSION_REPLY_IS_ONETIME, onetime)
         // The server's own token for this dialog: an answer without it is not taken.
         data.putString(EXTRA_TOKEN, requestToken)
-        AuthorizationManager.changes.incrementAndGet()
-        try {
-            Shizuku.dispatchPermissionConfirmationResult(requestUid, requestPid, requestCode, data)
-        } catch (e: Throwable) {
-            LOGGER.e("dispatchPermissionConfirmationResult")
-        }
+        // Off the main thread, as every call to the server here: it may not answer.
+        Thread({
+            try {
+                Shizuku.dispatchPermissionConfirmationResult(requestUid, requestPid, requestCode, data)
+            } catch (e: Throwable) {
+                LOGGER.w(e, "dispatchPermissionConfirmationResult")
+            } finally {
+                AuthorizationManager.changes.incrementAndGet()
+            }
+        }, "permission-answer").start()
     }
 
-    private fun checkSelfPermission(): Boolean {
-        val permission = try {
-            Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") == PackageManager.PERMISSION_GRANTED
-        } catch (e: Throwable) {
-            // The server went away after it was waited for, so there is nobody left to answer.
-            LOGGER.w(e, "checkRemotePermission")
-            finish()
-            return false
-        }
-        if (permission) return true
-
+    private fun showAdbIsLimited() {
         val icon = getDrawable(R.drawable.ic_system_icon)
         icon?.setTint(theme.resolveColor(android.R.attr.colorAccent))
 
@@ -101,7 +99,6 @@ class RequestPermissionActivity : AppActivity() {
             dialog.show()
         } catch (ignored: Throwable) {
         }
-        return false
     }
 
     /**
@@ -163,13 +160,57 @@ class RequestPermissionActivity : AppActivity() {
             return
         }
 
-        waitForBinder { showConfirmation(uid, pid, code, ai) }
+        waitForBinder { lookUp(uid, pid, code, ai) }
     }
 
-    private fun showConfirmation(uid: Int, pid: Int, requestCode: Int, ai: ApplicationInfo) {
-        if (!checkSelfPermission()) {
-            setResult(uid, pid, requestCode, allowed = false, onetime = true)
-            return
+    /** What the server and the package manager say about a request. */
+    private sealed class Request {
+        /** To be asked about, with the app's name as HTML. */
+        class Ask(val appHtml: String) : Request()
+        /** The server can't give the permission. */
+        object Limited : Request()
+        /** Nobody to answer, or not an app of that uid. */
+        object Refuse : Request()
+    }
+
+    /** Asks for [Request] off the main thread, which would freeze with a server that hangs. */
+    private fun lookUp(uid: Int, pid: Int, requestCode: Int, ai: ApplicationInfo) {
+        val timeout = Runnable {
+            LOGGER.w("Permission request for uid $uid could not be looked up in time")
+            finish()
+        }
+        lookupTimeout = timeout
+        handler.postDelayed(timeout, LOOKUP_TIMEOUT_MS)
+        Thread({
+            val request = try {
+                request(uid, ai)
+            } catch (e: Throwable) {
+                LOGGER.w(e, "request of uid $uid")
+                Request.Refuse
+            }
+            handler.post {
+                handler.removeCallbacks(timeout)
+                lookupTimeout = null
+                // Gone meanwhile: it has been answered, or the screen made anew asks again.
+                if (isFinishing || isDestroyed) return@post
+                when (request) {
+                    is Request.Ask -> showConfirmation(uid, pid, requestCode, request.appHtml)
+                    is Request.Limited -> {
+                        setResult(uid, pid, requestCode, allowed = false, onetime = true)
+                        showAdbIsLimited()
+                    }
+                    is Request.Refuse -> {
+                        setResult(uid, pid, requestCode, allowed = false, onetime = true)
+                        finish()
+                    }
+                }
+            }
+        }, "permission-lookup").start()
+    }
+
+    private fun request(uid: Int, ai: ApplicationInfo): Request {
+        if (Shizuku.checkRemotePermission("android.permission.GRANT_RUNTIME_PERMISSIONS") != PackageManager.PERMISSION_GRANTED) {
+            return Request.Limited
         }
 
         // The app is named from the package manager, not from what the intent carries: the
@@ -177,16 +218,19 @@ class RequestPermissionActivity : AppActivity() {
         val app = verifiedApplicationInfo(uid, ai)
         if (app == null) {
             LOGGER.w("Permission request for uid $uid names ${ai.packageName}, which is not one of its packages")
-            setResult(uid, pid, requestCode, allowed = false, onetime = true)
-            finish()
-            return
+            return Request.Refuse
         }
         val label = try {
             app.loadLabel(packageManager)
         } catch (e: Exception) {
             app.packageName
         }
+        // The label is the requesting app's own text, read as HTML by the dialog: escaped, so it
+        // cannot add words or markup to the question.
+        return Request.Ask(label.asHtmlAppLabel(app.packageName) + profileSuffix(uid))
+    }
 
+    private fun showConfirmation(uid: Int, pid: Int, requestCode: Int, appHtml: String) {
         lateinit var shownDialog: Dialog
         val binding = ConfirmationDialogBinding.inflate(layoutInflater).apply {
             root.filterTouchesWhenObscured = true
@@ -210,10 +254,8 @@ class RequestPermissionActivity : AppActivity() {
                 setResult(uid, pid, requestCode, allowed = false, onetime = false)
                 shownDialog.dismiss()
             }
-            // The label is the requesting app's own text, read as HTML here: escaped, so it
-            // cannot add words or markup to the question.
             title.text = HtmlCompat.fromHtml(getString(R.string.permission_warning_template,
-                    label.asHtmlAppLabel(app.packageName) + profileSuffix(uid), getString(R.string.permission_group_description)))
+                    appHtml, getString(R.string.permission_group_description)))
         }
 
         shownDialog = MaterialAlertDialogBuilder(this)
@@ -276,6 +318,8 @@ class RequestPermissionActivity : AppActivity() {
     override fun onDestroy() {
         binderTimeout?.let { handler.removeCallbacks(it) }
         binderTimeout = null
+        lookupTimeout?.let { handler.removeCallbacks(it) }
+        lookupTimeout = null
         binderListener?.let { Shizuku.removeBinderReceivedListener(it) }
         binderListener = null
         dialog?.let {
@@ -285,7 +329,7 @@ class RequestPermissionActivity : AppActivity() {
         }
         // A request left without an answer is denied, or the app waits for one forever. Not when
         // the screen is only being made again, for a rotation: the next one asks on.
-        if (!replied && !isChangingConfigurations && requestUid != -1 && requestPid != -1 && Shizuku.pingBinder()) {
+        if (!replied && !isChangingConfigurations && requestUid != -1 && requestPid != -1) {
             setResult(requestUid, requestPid, requestCode, allowed = false, onetime = true)
         }
         super.onDestroy()
