@@ -10,9 +10,14 @@ import java.io.File;
 import java.util.Map;
 
 import moe.shizuku.starter.ServiceStarter;
+import rikka.shizuku.server.util.HandlerUtil;
 import rikka.shizuku.server.util.UserHandleCompat;
 
 public class ShizukuUserServiceManager extends UserServiceManager {
+
+    /** How long to let an APK that is being replaced settle, and how often to look at it. */
+    private static final long APK_SETTLE_MS = 1500;
+    private static final int APK_MAX_TRIES = 40;
 
     private final Map<UserServiceRecord, ApkChangedListener> apkChangedListeners = new ArrayMap<>();
 
@@ -51,6 +56,9 @@ public class ShizukuUserServiceManager extends UserServiceManager {
 
         String packageName = packageInfo.packageName;
         ApkChangedListener listener = new ApkChangedListener() {
+            /** Looks since the APK that is there could last be watched. */
+            private int tries;
+
             @Override
             public void onApkChanged() {
                 String newSourceDir = null;
@@ -83,7 +91,15 @@ public class ShizukuUserServiceManager extends UserServiceManager {
                         }
                         LOGGER.v("update apk listener for record %s since package %s is upgrading", record.logId(), packageName);
                         ApkChangedObservers.stop(this);
-                        ApkChangedObservers.start(newSourceDir, this);
+                        // An APK still being replaced may not be there yet: without another look,
+                        // its removal would go unnoticed from then on.
+                        if (new File(newSourceDir).exists() && ApkChangedObservers.start(newSourceDir, this)) {
+                            tries = 0;
+                        } else if (++tries < APK_MAX_TRIES) {
+                            HandlerUtil.getMainHandler().postDelayed(this::onApkChanged, APK_SETTLE_MS);
+                        } else {
+                            LOGGER.w("can't watch the APK %s of record %s", newSourceDir, record.logId());
+                        }
                     }
                 }
             }

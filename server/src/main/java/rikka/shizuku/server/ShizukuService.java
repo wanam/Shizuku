@@ -340,6 +340,10 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }, "shizuku-binder-sender-start").start();
     }
 
+    /** A second user or a profile still locked after this long is asked about less often. */
+    private static final long LOCKED_SLOW_AFTER_MS = 60 * 60 * 1000;
+    private static final long LOCKED_SLOW_WAIT_MS = 10 * 60 * 1000;
+
     /**
      * Sends the binder to the apps of each of [locked] again once that user or profile has been
      * unlocked. An app that runs before that, through a part of it that may, has no provider yet
@@ -348,6 +352,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
     private void sendBinderAfterUnlock(Set<Integer> locked) {
         LOGGER.i("users %s are locked, apps that run already are sent the binder again after the unlock", locked);
         long wait = 1000;
+        long slowAt = SystemClock.elapsedRealtime() + LOCKED_SLOW_AFTER_MS;
         while (!locked.isEmpty()) {
             List<Integer> unlocked = new ArrayList<>();
             try {
@@ -373,7 +378,11 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
             if (!locked.contains(0)) {
                 locked.retainAll(UsersCompat.getUserIdsNoThrow());
             }
-            wait = Math.min(wait + 1000, locked.contains(0) ? 10_000 : 60_000);
+            if (locked.contains(0)) {
+                wait = Math.min(wait + 1000, 10_000);
+            } else {
+                wait = SystemClock.elapsedRealtime() < slowAt ? Math.min(wait + 1000, 60_000) : LOCKED_SLOW_WAIT_MS;
+            }
         }
     }
 
@@ -525,6 +534,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         super.attachUserService(binder, options);
     }
 
+    /** How long what the package manager said of a process that attached is good for. */
+    private static final long ATTACH_CHECK_MS = 10 * 1000;
+
     @Override
     public void attachApplication(IShizukuApplication application, Bundle args) {
         if (application == null || args == null) {
@@ -542,8 +554,14 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         boolean isManager;
         ClientRecord clientRecord = null;
 
-        List<String> packages = PackageManagerApis.getPackagesForUidNoThrow(callingUid);
-        if (!packages.contains(requestPackageName)) {
+        // Asked again by a process that has just attached, the package manager is not: any app may
+        // attach, as often as it likes, and each time would cost it several calls.
+        ClientRecord known = clientManager.findClient(callingUid, callingPid);
+        boolean checked = known != null && requestPackageName.equals(known.packageName)
+                && SystemClock.elapsedRealtime() - known.checkedAt < ATTACH_CHECK_MS;
+
+        List<String> packages = checked ? null : PackageManagerApis.getPackagesForUidNoThrow(callingUid);
+        if (!checked && !packages.contains(requestPackageName)) {
             LOGGER.w("Request package " + requestPackageName + "does not belong to uid " + callingUid);
             throw new SecurityException("Request package " + requestPackageName + "does not belong to uid " + callingUid);
         }
@@ -557,7 +575,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         // left clientRecord null, and the reply below dereferences it. Looked for and added under
         // one lock, or two attaches at once from one process would both add a record.
         // Before the client's record is made, which reads whether it is allowed.
-        if (!isManager) {
+        if (!isManager && !checked) {
             revokeIfRevokedInSystemSettings(callingUid, packages);
         }
 
@@ -570,6 +588,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         if (clientRecord == null) {
             LOGGER.w("Add client failed");
             return;
+        }
+        if (!checked && requestPackageName.equals(clientRecord.packageName)) {
+            clientRecord.checkedAt = SystemClock.elapsedRealtime();
         }
 
         LOGGER.d("attachApplication: %s %d %d", requestPackageName, callingUid, callingPid);
@@ -648,7 +669,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         boolean foreground = isInForeground(clientRecord.packageName, userId);
         // The dialog is the manager's: with no process of it left, a dialog shown is gone, as
         // when it is swiped away from recents with the manager's last task, and never answers.
-        boolean managerRunning = isRunning(MANAGER_APPLICATION_ID, dialogUserId, PROCESS_STATE_NONEXISTENT);
+        boolean managerRunning = isRunning(MANAGER_APPLICATION_ID, dialogUserId);
 
         // One dialog per app at a time: another request while it is open is answered with it.
         // Without this an app could open dialog over dialog, as fast as it liked, from the
@@ -1455,7 +1476,6 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      */
     private static void sendBinderToClient(ShizukuService binder, int userId) {
         try {
-            int nonexistent = processStateNonexistent();
             List<PackageInfo> packages = binder.configManager.takeClientsAtStart(userId);
             if (packages == null || packages.isEmpty()) {
                 packages = InstalledPackagesCompat.getInstalledPackagesNoThrow(PackageManager.GET_PERMISSIONS, userId);
@@ -1465,7 +1485,7 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
                     continue;
 
                 if (ArraysKt.contains(pi.requestedPermissions, PERMISSION)) {
-                    if (!isRunning(pi.packageName, userId, nonexistent)) {
+                    if (!isRunning(pi.packageName, userId)) {
                         LOGGER.v("not sending binder to %s in user %d, which is not running", pi.packageName, userId);
                         continue;
                     }
@@ -1482,23 +1502,13 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         }
     }
 
-    /** ActivityManager's state for an app without a process, or -1 when it can't be read. */
-    private static int processStateNonexistent() {
-        try {
-            return ActivityManager.class.getField("PROCESS_STATE_NONEXISTENT").getInt(null);
-        } catch (Throwable tr) {
-            LOGGER.w(tr, "PROCESS_STATE_NONEXISTENT");
-            return -1;
-        }
-    }
-
     /** Whether the app has a process now. True when that can't be told, which sends as before. */
-    private static boolean isRunning(String packageName, int userId, int nonexistent) {
-        if (nonexistent == -1) {
+    private static boolean isRunning(String packageName, int userId) {
+        if (PROCESS_STATE_NONEXISTENT == -1) {
             return true;
         }
         try {
-            return ActivityManagerApis.getPackageProcessState(packageName, userId, callingPackage()) != nonexistent;
+            return ActivityManagerApis.getPackageProcessState(packageName, userId, callingPackage()) != PROCESS_STATE_NONEXISTENT;
         } catch (Throwable tr) {
             LOGGER.w(tr, "getPackageProcessState %s", packageName);
             return true;
