@@ -398,7 +398,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      * How often the server makes sure the manager is still installed. The APK watch is not enough
      * on its own: SELinux does not let a server started over ADB watch the APK's folder on every
      * device (Android 17 on a Pixel denies it), and then nothing else would notice an uninstall.
-     * One package manager call a minute, and none while the device sleeps.
+     * The apps the user decided on are looked at too. A few short package manager calls a minute,
+     * and none while the device sleeps.
      */
     private static final long MANAGER_CHECK_MS = 60 * 1000;
 
@@ -409,9 +410,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         @Override
         public void run() {
             exitIfManagerReplaced();
-            if (!packageRemovedReceiverRegistered) {
-                forgetUninstalledUids();
-            }
+            // Whether or not the listener for removed packages was taken: recent versions of
+            // Android ignore one from a process that is not an app, and report no error.
+            forgetUninstalledUids();
             if (getManagerApplicationInfo() != null) {
                 misses = 0;
             } else if (isManagerUninstalled() || ++misses >= 2) {
@@ -771,6 +772,8 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
      * Listens for apps being uninstalled, in every user: one uninstalled from a work profile only
      * keeps its APK, which the user services' APK watch waits for, and its record and user
      * services would stay until the server started again.
+     *
+     * Only the faster way: [forgetUninstalledUids] finds them where the listener is ignored.
      */
     private void registerPackageRemovedReceiver() {
         IntentFilter filter = new IntentFilter(Intent.ACTION_PACKAGE_REMOVED);
@@ -795,17 +798,15 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
         try {
             ActivityManagerApis.registerReceiver(callingPackage, null, null, receiver, filter,
                     null, -1 /* UserHandle.USER_ALL */, 0);
-            packageRemovedReceiverRegistered = true;
-            LOGGER.i("listening for removed packages");
         } catch (Throwable tr) {
-            // Looked for instead with the manager check, once a minute.
-            LOGGER.w(tr, "could not listen for removed packages, looking for them every minute instead");
+            LOGGER.w(tr, "could not listen for removed packages, only looking for them every minute");
         }
     }
 
-    private volatile boolean packageRemovedReceiverRegistered;
-
-    /** Forgets every recorded uid that has no package anymore. */
+    /**
+     * Forgets every recorded uid that has no package anymore, and ends what it started. Done with
+     * the manager check, once a minute.
+     */
     private void forgetUninstalledUids() {
         for (int uid : configManager.uids()) {
             List<String> packages = ShizukuConfigManager.packagesForUid(uid);
