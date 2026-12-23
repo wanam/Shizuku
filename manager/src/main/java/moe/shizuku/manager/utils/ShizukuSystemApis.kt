@@ -59,13 +59,6 @@ object ShizukuSystemApis {
         }
     }
 
-    fun getUserInfo(userId: Int): UserInfoCompat {
-        return getUsers(useCache = true).firstOrNull { it.id == userId } ?: UserInfoCompat(
-            UserHandleCompat.myUserId(),
-            "Unknown"
-        )
-    }
-
     /** The packages of [uid], as the package manager says through the server; empty if unknown. */
     fun getPackagesForUid(uid: Int): List<String> {
         if (!Shizuku.pingBinder()) return emptyList()
